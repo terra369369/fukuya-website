@@ -13,7 +13,8 @@ https://fukuya-fs.com — 飲食店専門のSNS・MEOコンサルティング「
 - `index.html` — サイト全体(マークアップ・スタイル・JSすべてこの1ファイルに集約)
 - `thanks.html` — フォーム送信後のサンクスページ
 - `sns.html` / `lp.html` / `app.html` / `menu.html` — サービス別ページ(2026-09-03新設。検索語の受け皿)。**手で編集せず `tools/gen_service_pages.py` のPAGESデータを直して `python tools/gen_service_pages.py` で再生成する**(FAQPage/Service/Breadcrumb JSON-LDは同一データから自動生成されるため常に一致)。価格・エリア・プラン内容を変えたらindex.html・llms.txtと同時にこちらも更新
-- `column/index.html`・`column/*.html` — コラム(2026-12-02新設。AI検索・Google検索で質問に引用されるための記事)。**手で編集せず `tools/gen_column.py` の ARTICLES にデータを足して `python tools/gen_column.py` で生成する**(ヘッダー・フッター・`<head>` は gen_service_pages.py の部品を再利用し、リンクはルート相対 `/...` に変換。Article/FAQPage/BreadcrumbList JSON-LD は表示と同じデータから生成)。URLは `/column/` と `/column/<slug>.html` の形で統一し、`/column/index.html` へのリンクは作らない。本文は `body` にブロック(h2/p/table/tablen/h3s/checks/note)で書く。3列以上や長文の表は `tablen`(スマホでは1行ずつのカード表示)。関連記事は `related` に slug を2つ。記事を追加して実行すると、トップページ `#column` の最新記事カード(`<!-- column-latest:start/end -->` の間)も自動で差し替わる。sitemap.xml・llms.txt の「コラム」節は手で更新する。調査データを引用するときは出典ページで数値・タイトル・日付を照合し(2026-12-02の照合では、指示文の数値が出典に無かった例や、出典タイトル・更新日の取り違えがあった)、SOEL株式会社の調査を引用した箇所には「出典：SOEL株式会社調べ（2026年）」を添える
+- `column/index.html`・`column/*.html` — コラム(2026-12-02新設。AI検索・Google検索で質問に引用されるための記事)。**手で編集せず `tools/gen_column.py` の ARTICLES にデータを足して `python tools/gen_column.py` で生成する**(ヘッダー・フッター・`<head>` は gen_service_pages.py の部品を再利用し、リンクはルート相対 `/...` に変換。Article/FAQPage/BreadcrumbList JSON-LD は表示と同じデータから生成)。URLは `/column/` と `/column/<slug>.html` の形で統一し、`/column/index.html` へのリンクは作らない。本文は `body` にブロック(h2/p/table/tablen/h3s/checks/note)で書く。3列以上や長文の表は `tablen`(スマホでは1行ずつのカード表示)。関連記事は `related` に slug を2つ。事例記事は `kicker`(h1上のラベル)と `card_label`(一覧のカードの「事例」ラベル)を指定し、本文で `h3`(中に複数ブロック)と `burden`(お店の負担)を使える。記事を追加して実行すると、トップページ `#column` の最新記事カード(`<!-- column-latest:start/end -->` の間)も自動で差し替わる。sitemap.xml・llms.txt の「コラム」節は手で更新する。調査データを引用するときは出典ページで数値・タイトル・日付を照合し(2026-12-02の照合では、指示文の数値が出典に無かった例や、出典タイトル・更新日の取り違えがあった)、SOEL株式会社の調査を引用した箇所には「出典：SOEL株式会社調べ（2026年）」を添える
+- サービス別ページの追加セクション(2026-12-02): lp.html に「実績(RESULT)」(料金の直前)、sns.html に「支援事例(CASE)」(ご依頼の流れの直前)。白/warm の交互を保つため、両ページは `pricing_bg`/`steps_bg`/`faq_bg` で以降の背景を入れ替えている。AI検索経由の契約件数(2026年10〜11月に5件)は lp.html・事例記事・llms.txt の3か所に書いてあるので、数字を更新するときは3か所そろえる
 - `privacy.html` — プライバシーポリシー+免責事項(フォーム脇とフッターからリンク)。特商法表記はオンライン決済がないため意図的に未掲載(住所・電話の公開回避)。アプリ正式リリース時は利用規約・アプリ用ポリシー等が別途必要
 - `styles.css` — スクロールバー等の補助スタイルのみ(ほぼ未使用。主要スタイルはindex.html内)
 - `images/fukuya-logo.png` — ロゴ(168×168px。元の2048px版は必要ならユーザーに確認)
@@ -53,7 +54,7 @@ https://fukuya-fs.com — 飲食店専門のSNS・MEOコンサルティング「
 - hidden フィールド: `_subject`(メール件名)/ `_next`(送信後リダイレクト先 = thanks.html)/ `_captcha=false` / `_template=table`
 - honeypot: `name="_honey"` の隠し入力欄(スパム対策)
 - 送信者メール欄は `name="email"` のままにする(FormSubmitが自動でReply-Toに設定する)
-- 項目順(=通知メールの表の順): category → 店舗名(必須) → エリア(必須) → name → email → きっかけ(任意。AI検索経由の流入を計測するため2026-10-22追加) → AIへの質問(任意。AIに何と聞いたかを集める。2026-11-24追加) → message → 流入元(hidden。`site.js` が自動入力)。`_honey` はラベルなし・`style="display:none"` の単独input(2026-10-15スパム対策)
+- 項目順(=通知メールの表の順): category → 店舗名(必須) → エリア(必須) → name → email → 何で知ったか(任意。質問文「Fukuyaを何で知りましたか？」、選択肢 Google検索/Googleマップ/ChatGPTなどのAI/Instagram/note/ご紹介/その他。2026-12-02に旧「きっかけ」欄を置き換え) → AIへの質問(任意。AIに何と聞いたかを集める。2026-11-24追加) → message → 流入元(hidden。`site.js` が自動入力)。`_honey` はラベルなし・`style="display:none"` の単独input(2026-10-15スパム対策)
 
 ※ 2026-07-20まではNetlify Formsを使用していたが、フォーム検出が無効でずっと不通だったことが判明し、GitHub Pages移行と同時にFormSubmitへ置き換えた。
 

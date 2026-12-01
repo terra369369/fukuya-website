@@ -223,7 +223,7 @@ def steps(p):
                 </div>''' for i, (t, d) in enumerate(p["steps"]))
     return f'''
     <!-- 流れ -->
-    <section class="bg-white">
+    <section class="{p.get("steps_bg", "bg-white")}">
         <div class="container mx-auto px-6 max-w-5xl">
             <div class="text-center mb-10">
                 <div class="inline-flex items-center gap-3 mb-5"><span class="gold-line"></span><span class="label-tag text-fukuya-mid tracking-[0.2em]">FLOW</span><span class="gold-line"></span></div>
@@ -246,7 +246,7 @@ def faq(p):
                 </details>''' for q, a in p["faq"])
     return f'''
     <!-- FAQ -->
-    <section class="bg-fukuya-warm">
+    <section class="{p.get("faq_bg", "bg-fukuya-warm")}">
         <div class="container mx-auto px-6 max-w-3xl">
             <div class="text-center mb-10">
                 <span class="label-tag text-gray-400 block mb-3">FAQ</span>
@@ -305,7 +305,7 @@ def build(p):
     p["breadcrumb_ld"] = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "トップ", "item": BASE + "/"},
         {"@type": "ListItem", "position": 2, "name": p["short"], "item": f"{BASE}/{p['file']}"}]}
-    return (head(p) + header(p) + hero(p) + pains(p) + features(p) + p.get("after_features", "") + pricing(p)
+    return (head(p) + header(p) + hero(p) + pains(p) + features(p) + p.get("after_features", "") + p.get("before_pricing", "") + pricing(p)
             + p.get("before_steps", "") + steps(p) + faq(p) + cta(p) + footer())
 
 PROVIDER = {"@type": "ProfessionalService", "name": "Fukuya Food & SNS Consulting", "url": BASE + "/", "founder": {"@type": "Person", "name": "寺島 久雄"}}
@@ -316,12 +316,66 @@ def service_ld(name, desc, url, offers, area):
 AREA4 = ["東京都", "神奈川県", "埼玉県", "千葉県"]
 STEPS_COMMON_1 = ("無料相談・診断", "フォームまたはメールでご連絡ください。無料の「店舗デジタル力診断」で、現状と課題を一緒に整理します。")
 
+
+def _ib(*parts):
+    return "".join(f'<span class="inline-block">{x}</span>' for x in parts)
+
+CASE_IZAKAYA_URL = "/column/case-ai-search-izakaya.html"
+
+def lp_result_section():
+    """LP制作ページ: AI検索からのお問い合わせの実績(2026-12-02追加)"""
+    items = ["サービス・料金・よくある質問を、AIが読み取れる形式（構造化データ）でも記載",
+             "AI向けの会社概要ファイル（llms.txt）を用意",
+             "出典を明記したコラムで、よくある質問に答える",
+             "AIの検索サービスがサイトを読みに来られるように設定"]
+    lis = "".join(f'<li class="flex items-start gap-3">{CHECK}<span class="text-gray-600 font-light">{i}</span></li>' for i in items)
+    return f"""
+    <!-- 実績(AI検索からのお問い合わせ) -->
+    <section class="bg-fukuya-warm">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center gap-3 mb-5"><span class="gold-line"></span><span class="label-tag text-fukuya-mid tracking-[0.2em]">RESULT</span><span class="gold-line"></span></div>
+                <h2 class="text-2xl md:text-3xl font-bold text-fukuya-dark">{_ib("AI検索からのお問い合わせ、", "実際に届いています")}</h2>
+            </div>
+            <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed mb-5">Fukuyaのサイトは、このページでご提案しているAI検索（AIO）対応と同じ考え方で作っています。2026年10〜11月にお問い合わせから契約に至った5件は、打ち合わせでうかがったところ、いずれも主にChatGPTなどのAI検索で当社を知ったとのことでした。</p>
+            <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed mb-5">取り組んでいるのは、AIが読み取りやすい形でお店や会社の情報をそろえることです。</p>
+            <div class="bg-white border border-gray-200 p-6 md:p-8 mb-4">
+                <ul class="space-y-3 text-sm md:text-base">{lis}</ul>
+            </div>
+            <p class="text-[11px] text-gray-400 font-light mb-8">※ AIがどのサイトを紹介するかの仕組みは公開されていないため、掲載を保証するものではありません。</p>
+            <div class="text-center">
+                <a href="{CASE_IZAKAYA_URL}" class="inline-flex w-full sm:w-auto items-center justify-center gap-3 bg-fukuya-dark text-white px-5 sm:px-10 py-4 text-sm font-bold tracking-wider sm:tracking-widest shadow-lg hover:bg-fukuya-orange hover:-translate-y-0.5 transition-all"><span>{_ib("支援先での", "取り組み事例を読む")}</span><span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+    </section>"""
+
+def sns_case_section():
+    """SNS運用代行ページ: 支援事例へのカード(2026-12-02追加)"""
+    return f"""
+    <!-- 支援事例 -->
+    <section class="bg-white">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center gap-3 mb-5"><span class="gold-line"></span><span class="label-tag text-fukuya-mid tracking-[0.2em]">CASE</span><span class="gold-line"></span></div>
+                <h2 class="text-2xl md:text-3xl font-bold text-fukuya-dark">支援事例</h2>
+            </div>
+            <a href="{CASE_IZAKAYA_URL}" class="block bg-white border border-gray-200 p-6 md:p-8 hover:shadow-lg hover:-translate-y-0.5 transition-all group">
+                <p class="label-tag mb-3" style="color:#9a8060">{_ib("事例｜", "池袋・郷土料理の居酒屋")}</p>
+                <h3 class="text-base md:text-lg font-bold text-fukuya-dark leading-snug mb-3">{_ib("AI検索で見つけて", "来店するお客様が", "出てきた、", "池袋の郷土料理居酒屋の", "取り組み")}</h3>
+                <p class="text-sm text-gray-500 font-light leading-relaxed mb-4">Googleマップ・Instagram・グルメサイトの情報を「どこで調べても同じ答え」にそろえ、AIが読み取れる材料を増やしてきた取り組みと、その結果を紹介します。</p>
+                <span class="text-xs font-medium tracking-widest text-fukuya-dark group-hover:text-fukuya-accent transition">記事を読む →</span>
+            </a>
+        </div>
+    </section>"""
+
 # ============================================================ ページデータ
 PAGES = []
 
 # ---------- SNS運用代行
 PAGES.append({
     "file": "sns.html", "short": "SNS運用代行", "label": "SNS / INSTAGRAM / MEO",
+    # 支援事例を「ご依頼の流れ」の直前に追加。白/warm の交互を保つため、流れ=warm・FAQ=白に入れ替える
+    "before_steps": sns_case_section(), "steps_bg": "bg-fukuya-warm", "faq_bg": "bg-white",
     "title": "飲食店のSNS運用代行・Instagram運用代行【東京・都内近郊】月額4万円〜 | Fukuya Food & SNS Consulting",
     "og_title": "飲食店のSNS運用代行・Instagram運用代行【東京・都内近郊】| Fukuya",
     "description": "飲食店専門のInstagram運用代行・撮影代行・MEOコンサルティング。毎日AIで市場を分析する根拠のある運用を、ライトプラン月額40,000円／スタンダードプラン月額59,800円（税抜）で。撮影込みのスタンダードは東京都内・神奈川・埼玉・千葉、ライトは全国オンライン対応。",
@@ -375,6 +429,8 @@ PAGES.append({
 # ---------- LP制作
 PAGES.append({
     "file": "lp.html", "short": "LP制作", "label": "LANDING PAGE / AIO",
+    # 実績を料金の直前に追加。白/warm の交互を保つため、料金=白・流れ=warm・FAQ=白に入れ替える
+    "before_pricing": lp_result_section(), "pricing_bg": "bg-white", "steps_bg": "bg-fukuya-warm", "faq_bg": "bg-white",
     "title": "飲食店のホームページ・LP制作【AI検索（AIO）対応】初回¥69,800＋月額¥9,800 | Fukuya Food & SNS Consulting",
     "og_title": "飲食店のホームページ・LP制作【AI検索（AIO）対応】| Fukuya",
     "description": "飲食店専門のホームページ（LP）制作。企画・原稿作成からデザイン・スマホ対応、AI検索（AIO）・SEO・MEO対策一式、公開設定まで初回69,800円（税抜）。月額9,800円で維持管理とメニュー・写真の月次更新込み。制作会社相場の約1/6。",

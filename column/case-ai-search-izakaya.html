@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>事例：AI検索で見つけて来店するお客様が出てきた、池袋の郷土料理居酒屋の取り組み | Fukuya Food &amp; SNS Consulting</title>
+    <meta name="description" content="池袋の郷土料理の居酒屋で、Googleマップ・Instagram・グルメサイトの情報を「AIが正しく読み取れる形」に整えた取り組みを紹介します。お店の負担を増やさずに続けられる工夫と、AI検索で店を知って来店したお客様が出てきた結果、ほかのお店でも応用できるポイントをまとめました。">
+    <link rel="canonical" href="https://fukuya-fs.com/column/case-ai-search-izakaya.html">
+    <link rel="icon" type="image/png" href="/images/fukuya-logo.png">
+    <link rel="apple-touch-icon" href="/images/fukuya-logo.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Fukuya Food &amp; SNS Consulting">
+    <meta property="og:title" content="事例：AI検索で見つけて来店するお客様が出てきた、池袋の郷土料理居酒屋の取り組み | Fukuya Food &amp; SNS Consulting">
+    <meta property="og:description" content="池袋の郷土料理の居酒屋で、Googleマップ・Instagram・グルメサイトの情報を「AIが正しく読み取れる形」に整えた取り組みを紹介します。お店の負担を増やさずに続けられる工夫と、AI検索で店を知って来店したお客様が出てきた結果、ほかのお店でも応用できるポイントをまとめました。">
+    <meta property="og:url" content="https://fukuya-fs.com/column/case-ai-search-izakaya.html">
+    <meta property="og:image" content="https://fukuya-fs.com/images/ogp.png">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: {
+            fontFamily: { sans: ['"Noto Sans JP"', '"Inter"', 'sans-serif'] },
+            colors: { fukuya: { blue: '#1a1a2e', light: '#f5f5f5', orange: '#c8a97e', dark: '#0a0a0a', gray: '#f9f9f9', sand: '#fafafa', warm: '#f7f4f0', accent: '#b8985a', mid: '#6b6b6b' } }
+        } } }
+    </script>
+    <style>
+        :root { --gold: #9a8060; }
+        * { box-sizing: border-box; }
+        h1, h2, h3 { letter-spacing: 0.06em; font-weight: 700; }
+        .label-tag { letter-spacing: 0.28em; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; }
+        .gold-line { width: 32px; height: 1px; background: var(--gold); display: inline-block; }
+        section { padding-top: 5rem; padding-bottom: 5rem; }
+        @media (min-width: 768px) { section { padding-top: 7rem; padding-bottom: 7rem; } }
+        @media (max-width: 640px) { h2 { font-size: 1.45rem !important; line-height: 1.45 !important; } h3 { font-size: 1.1rem !important; } p { line-height: 1.8 !important; } }
+        details summary::-webkit-details-marker { display: none; }
+        details summary { list-style: none; }
+        h1, h2, h3 { text-wrap: balance; }
+        @media (max-width: 640px) { .label-tag { letter-spacing: 0.18em; } }
+    </style>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "AI検索で見つけて来店するお客様が出てきた、池袋の郷土料理居酒屋の取り組み",
+    "description": "池袋の郷土料理の居酒屋で、Googleマップ・Instagram・グルメサイトの情報を「AIが正しく読み取れる形」に整えた取り組みを紹介します。お店の負担を増やさずに続けられる工夫と、AI検索で店を知って来店したお客様が出てきた結果、ほかのお店でも応用できるポイントをまとめました。",
+    "image": "https://fukuya-fs.com/images/ogp.png",
+    "datePublished": "2026-12-02",
+    "dateModified": "2026-12-02",
+    "author": {
+        "@type": "Person",
+        "@id": "https://fukuya-fs.com/#person",
+        "name": "寺島 久雄",
+        "alternateName": "Hisao Terajima",
+        "jobTitle": "代表",
+        "url": "https://fukuya-fs.com/#profile",
+        "sameAs": [
+            "https://x.com/terajima_fukuya",
+            "https://note.com/long_clover8311"
+        ]
+    },
+    "publisher": {
+        "@type": "ProfessionalService",
+        "@id": "https://fukuya-fs.com/#organization",
+        "name": "Fukuya Food & SNS Consulting",
+        "url": "https://fukuya-fs.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://fukuya-fs.com/images/fukuya-logo.png"
+        },
+        "image": "https://fukuya-fs.com/images/ogp.png",
+        "email": "info@fukuya-fs.com",
+        "address": {
+            "@type": "PostalAddress",
+            "addressRegion": "東京都",
+            "addressCountry": "JP"
+        },
+        "sameAs": [
+            "https://x.com/terajima_fukuya",
+            "https://note.com/long_clover8311"
+        ]
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://fukuya-fs.com/column/case-ai-search-izakaya.html"
+    },
+    "inLanguage": "ja",
+    "citation": [
+        {
+            "@type": "CreativeWork",
+            "name": "Instagramと飲食店の情報に関する調査2026",
+            "url": "https://prtimes.jp/main/html/rd/p/000000006.000190796.html",
+            "datePublished": "2026-10-13",
+            "publisher": {
+                "@type": "Organization",
+                "name": "SOEL株式会社"
+            }
+        },
+        {
+            "@type": "CreativeWork",
+            "name": "Google マップの新機能「マップに相談」を日本で提供開始",
+            "url": "https://blog.google/intl/ja-jp/products/connect-communicate/japanese-ask-maps/",
+            "datePublished": "2026-08-07",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Google"
+            }
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "この取り組みをすれば、AI検索で必ず紹介されますか？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "お約束はできません。AIがどのお店を紹介するかの仕組みは公開されていないためです。私たちが行うのは、AIや人がお店を調べたときに、正しい情報が見つかる状態を整えることです。"
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "お店側の作業は、どのくらい増えますか？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "撮影日の段取りと、口コミのお願い（声かけ・QRコードの設置）程度です。投稿や情報の更新、口コミへの返信はFukuyaが担当できます。"
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Googleマップの情報を整えるだけでも意味はありますか？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "あります。Googleマップは来店前に確認されることの多い場所で、情報を正確に埋めるだけでも、お客様が迷わず来店しやすくなります。まずはそこから始めるのもおすすめです。"
+            }
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "トップ",
+            "item": "https://fukuya-fs.com/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "コラム",
+            "item": "https://fukuya-fs.com/column/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "AI検索で見つけて来店するお客様が出てきた、池袋の郷土料理居酒屋の取り組み",
+            "item": "https://fukuya-fs.com/column/case-ai-search-izakaya.html"
+        }
+    ]
+}
+    </script>
+</head>
+<body class="bg-white text-fukuya-dark antialiased leading-relaxed font-sans">
+    <header class="bg-white/98 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 md:py-4 flex items-center justify-between max-w-6xl gap-4">
+            <a href="/" class="flex items-center gap-x-3 hover:opacity-70 transition flex-shrink-0">
+                <img src="/images/fukuya-logo.png" alt="Fukuya 飲食店専門デジタルパートナー" class="h-10 md:h-12 w-auto object-contain">
+                <span class="flex flex-col leading-tight">
+                    <span class="text-sm md:text-base font-bold text-fukuya-dark tracking-widest">Fukuya</span>
+                    <span class="text-[9px] font-medium text-gray-400 tracking-[0.2em] uppercase">Food &amp; SNS Consulting</span>
+                </span>
+            </a>
+            <nav class="hidden lg:flex items-center gap-6"><a href="/" class="text-xs font-medium tracking-widest transition text-gray-400 hover:text-fukuya-dark">トップ</a><a href="/sns.html" class="text-xs font-medium tracking-widest transition text-gray-400 hover:text-fukuya-dark">SNS運用代行</a><a href="/lp.html" class="text-xs font-medium tracking-widest transition text-gray-400 hover:text-fukuya-dark">LP制作</a><a href="/app.html" class="text-xs font-medium tracking-widest transition text-gray-400 hover:text-fukuya-dark">アプリ開発</a><a href="/menu.html" class="text-xs font-medium tracking-widest transition text-gray-400 hover:text-fukuya-dark">メニュー作成</a></nav>
+            <a href="/#contact" class="inline-flex items-center justify-center bg-fukuya-dark text-white px-4 md:px-5 py-2.5 text-xs font-medium tracking-[0.15em] hover:bg-fukuya-orange transition-all whitespace-nowrap">無料診断を予約</a>
+        </div>
+    </header>
+
+    <!-- パンくず -->
+    <div class="container mx-auto px-6 max-w-5xl pt-5">
+        <nav aria-label="パンくず" class="text-[11px] text-gray-400 tracking-wider">
+            <a href="/" class="hover:text-fukuya-dark transition">トップ</a><span class="mx-2">/</span><a href="/column/" class="hover:text-fukuya-dark transition">コラム</a><span class="mx-2">/</span><span class="text-gray-600">AI検索で見つけて来店するお客様が出てきた、池袋の郷土料理居酒屋の取り組み</span>
+        </nav>
+    </div>
+    <!-- 記事 -->
+    <section class="bg-white" style="padding-top:3rem">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <article>
+                <div class="inline-flex items-center gap-3 mb-5"><span class="gold-line"></span><span class="label-tag text-fukuya-mid tracking-[0.2em]">COLUMN</span></div>
+                <p class="text-xs text-gray-500 font-light mb-4 leading-relaxed"><span class="inline-block bg-fukuya-dark text-white text-[10px] font-bold px-2 py-0.5 tracking-wider mr-2 align-middle">事例</span><span class="inline-block">池袋・郷土料理の居酒屋｜</span><span class="inline-block">Instagram・Googleマップ運用</span></p>
+                <h1 class="text-2xl md:text-4xl font-bold text-fukuya-dark mb-6" style="line-height:1.45"><span class="inline-block">AI検索で見つけて</span><span class="inline-block">来店するお客様が</span><span class="inline-block">出てきた、</span><br class="hidden md:inline"><span class="inline-block">池袋の郷土料理居酒屋の</span><span class="inline-block">取り組み</span></h1>
+                <p class="text-xs text-gray-400 font-light border-l-2 pl-3 mb-10 leading-relaxed" style="border-color:#9a8060"><span class="inline-block mr-4">公開日：<time datetime="2026-12-02">2026年12月2日</time></span><span class="inline-block">執筆：寺島 久雄（Fukuya Food &amp; SNS Consulting 代表）</span></p>
+                <div class="bg-fukuya-warm border border-gray-200 p-6 md:p-8 mb-14">
+                    <p class="label-tag mb-3" style="color:#9a8060">CONCLUSION</p>
+                    <p class="text-sm md:text-base text-fukuya-dark leading-relaxed">ChatGPTのような対話型のAIに「池袋で〇〇が食べられるお店は？」と聞いて、お店を探す人が出てきています。Fukuyaが支援している池袋の郷土料理の居酒屋では、どこで調べても同じ情報が出てくるように整え、Googleマップ・Instagram・グルメサイトに「お店を正しく説明できる材料」を少しずつ増やしてきました。その結果、来店されたお客様から「AIで調べて見つけた」というお話を伺うケースが出てきています。</p>
+                </div>
+                <div class="mb-14">
+                <div class="inline-flex items-center gap-3 mb-4"><span class="gold-line"></span><span class="label-tag text-fukuya-mid tracking-[0.2em]">BACKGROUND</span></div>
+                <h2 class="text-2xl md:text-3xl font-bold text-fukuya-dark mb-6" style="line-height:1.45"><span class="inline-block">AIに「お店を聞く」人が</span><span class="inline-block">増えている</span></h2>
+                <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed mb-5">これまでお店探しといえば、グルメサイトやInstagram、Googleマップで検索するのが中心でした。最近はそこに、ChatGPTのような対話型のAIや、Googleマップの「マップに相談」のように、文章で質問して答えをもらう探し方が加わっています。</p>
+                <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed mb-5">ただし、AIがどのお店を、どんな理由で紹介するのかという仕組みは公開されていません。「この方法でAI検索の上位に出せる」と言い切れるものはありません。私たちが取り組んでいるのは、AIがお店を説明しようとしたときに、正しく読み取れる情報がそろっている状態をつくること、つまり「材料を増やす」ことです。</p>
+                <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed mb-5">これは、AIのためだけの対策ではありません。SOEL株式会社の調査では、Instagramで見つけたお店に行く前の最後の確認を、8割以上の人がInstagramの外（公式サイト・グルメサイト・Googleマップなど）で行っていました。人が確かめるときにも、AIが読み取るときにも、同じ情報が正しくそろっていることが土台になります。</p>
+                <p class="text-[11px] text-gray-400 font-light mb-6">出典：SOEL株式会社調べ（2026年）</p>
+                </div>
+                <div class="mb-14">
+                <div class="inline-flex items-center gap-3 mb-4"><span class="gold-line"></span><span class="label-tag text-fukuya-mid tracking-[0.2em]">ACTION</span></div>
+                <h2 class="text-2xl md:text-3xl font-bold text-fukuya-dark mb-6" style="line-height:1.45"><span class="inline-block">このお店で行った</span><span class="inline-block">取り組み</span></h2>
+                <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed mb-5">支援先は、池袋駅から歩いてすぐの、地方の郷土料理と地酒を出す居酒屋です。Instagram運用とMEO（Googleマップで見つけてもらいやすくする取り組み）をFukuyaが担当しています。行ったことを、5つに分けて紹介します。</p>
+                <div class="border-l-2 pl-5 mb-10" style="border-color:#c8a97e">
+                    <h3 class="text-base md:text-lg font-bold text-fukuya-dark mb-3 leading-snug"><span class="inline-block">① どの媒体でも、</span><span class="inline-block">同じ情報にそろえる</span></h3>
+                    <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed mb-5">まず、Googleビジネスプロフィール（Googleマップに表示されるお店の情報）・ホットペッパー・食べログ・Instagramで、店名・住所・電話番号の表記をすべて同じにしました。媒体によって「徒歩2分」「徒歩3分」と揺れていた駅からの距離は一つに統一し、あるグルメサイトで駅の出口が誤って登録されていた点も直しました。</p>
+                    <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed mb-5">食材の産地も、「〇〇県〇〇市の△△ファーム直送」のように、すべての媒体で同じ書き方にそろえています。営業時間・価格帯・予約の受付先も、どこで調べても同じ答えになるようにしました。</p>
+                    <p class="text-xs text-gray-600 bg-fukuya-warm border border-gray-200 px-4 py-3 mb-2 leading-relaxed"><span class="font-bold text-fukuya-dark">お店の負担：</span>最初に一度そろえれば、あとは変更があったときに全媒体をまとめて直すだけです。</p>
+                </div>
+                <div class="border-l-2 pl-5 mb-10" style="border-color:#c8a97e">
+                    <h3 class="text-base md:text-lg font-bold text-fukuya-dark mb-3 leading-snug"><span class="inline-block">② Googleマップに、</span><span class="inline-block">AIが読める材料を増やす</span></h3>
+                    <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed mb-5">Googleビジネスプロフィールでは、次のことを続けています。</p>
+                    <ul class="space-y-3 text-sm md:text-base mb-6"><li class="flex items-start gap-3"><span style="color:#c8a97e" class="mt-0.5 flex-shrink-0 font-bold">✓</span><span class="text-gray-600 font-light">お店の種類（カテゴリ）を具体的に設定する（メインは「居酒屋」、関連する種類をサブに追加）</span></li><li class="flex items-start gap-3"><span style="color:#c8a97e" class="mt-0.5 flex-shrink-0 font-bold">✓</span><span class="text-gray-600 font-light">メニューは画像やPDFではなく、「料理名・価格・説明」を文字で登録する</span></li><li class="flex items-start gap-3"><span style="color:#c8a97e" class="mt-0.5 flex-shrink-0 font-bold">✓</span><span class="text-gray-600 font-light">説明文や投稿に、名物料理の名前・地酒・最寄り駅など、お店を表す固有の言葉を自然に入れる</span></li><li class="flex items-start gap-3"><span style="color:#c8a97e" class="mt-0.5 flex-shrink-0 font-bold">✓</span><span class="text-gray-600 font-light">「接待」「一人飲み」など、どんな場面で使えるお店かを表す言葉も入れる（「〇〇に使えるお店は？」と文章で聞かれたときに、答えの材料になるように）</span></li><li class="flex items-start gap-3"><span style="color:#c8a97e" class="mt-0.5 flex-shrink-0 font-bold">✓</span><span class="text-gray-600 font-light">口コミにはすべて、なるべく早く返信する。返信の中にも、料理名や地域名を自然に入れる</span></li><li class="flex items-start gap-3"><span style="color:#c8a97e" class="mt-0.5 flex-shrink-0 font-bold">✓</span><span class="text-gray-600 font-light">来店時の声かけと、お会計時のQRコードで、新しい口コミが続けて入るようにする</span></li><li class="flex items-start gap-3"><span style="color:#c8a97e" class="mt-0.5 flex-shrink-0 font-bold">✓</span><span class="text-gray-600 font-light">お店で撮った料理・店内・スタッフの写真を、毎月追加する</span></li></ul>
+                    <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed mb-5">一方で、やらないことも決めています。キーワードを不自然に詰め込むこと、事実と違う書き方、やらせの口コミはしません。Googleビジネスプロフィールの投稿にはハッシュタグを付けず、読みやすさと正確さを優先しています。</p>
+                    <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed mb-5">また、Googleだけでなく、Microsoftの「Bing Places」にも同じ情報を登録しました。ChatGPTなど、Google以外のサービスを通じてお店を探す人にも、同じ情報が届くようにするためです。</p>
+                    <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed mb-5">Instagramと同じ話題をGoogleに投稿するときは、2〜3日ずらして出しています。Googleでは営業時間や価格など「実用的な書き方」、Instagramでは料理やお店の背景を伝える「物語の書き方」と、書き分けています。</p>
+                    <p class="text-xs text-gray-600 bg-fukuya-warm border border-gray-200 px-4 py-3 mb-2 leading-relaxed"><span class="font-bold text-fukuya-dark">お店の負担：</span>口コミ返信は週1回まとめて、写真はInstagram用に撮ったものを使うので、作業はほとんど増えません。</p>
+                </div>
+                <div class="border-l-2 pl-5 mb-10" style="border-color:#c8a97e">
+                    <h3 class="text-base md:text-lg font-bold text-fukuya-dark mb-3 leading-snug"><span class="inline-block">③ Instagramを</span><span class="inline-block">「検索の入口」として整える</span></h3>
+                    <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed mb-5">Instagramの公開投稿は、Googleの検索結果にも表示されるようになっています。そこで、投稿そのものが「お店を説明する情報」になるように工夫しています。</p>
+                    <ul class="space-y-3 text-sm md:text-base mb-6"><li class="flex items-start gap-3"><span style="color:#c8a97e" class="mt-0.5 flex-shrink-0 font-bold">✓</span><span class="text-gray-600 font-light">キャプション（投稿の文章）の1行目に「店名／最寄り駅／料理名」を書く</span></li><li class="flex items-start gap-3"><span style="color:#c8a97e" class="mt-0.5 flex-shrink-0 font-bold">✓</span><span class="text-gray-600 font-light">リール（短い動画）の中で、店名・最寄り駅・価格を、文字と声の両方で伝える</span></li><li class="flex items-start gap-3"><span style="color:#c8a97e" class="mt-0.5 flex-shrink-0 font-bold">✓</span><span class="text-gray-600 font-light">位置情報のタグを毎回付ける</span></li><li class="flex items-start gap-3"><span style="color:#c8a97e" class="mt-0.5 flex-shrink-0 font-bold">✓</span><span class="text-gray-600 font-light">ハッシュタグは、関係の深いもの5個に絞る</span></li><li class="flex items-start gap-3"><span style="color:#c8a97e" class="mt-0.5 flex-shrink-0 font-bold">✓</span><span class="text-gray-600 font-light">「郷土料理と地酒の居酒屋」というテーマから外れない投稿を続け、アカウント全体で「何のお店か」が伝わるようにする</span></li><li class="flex items-start gap-3"><span style="color:#c8a97e" class="mt-0.5 flex-shrink-0 font-bold">✓</span><span class="text-gray-600 font-light">写真や動画は、すべてお店で撮ったもの（厨房の音もそのまま使う）。ほかから持ってきた素材や使い回しはしない</span></li><li class="flex items-start gap-3"><span style="color:#c8a97e" class="mt-0.5 flex-shrink-0 font-bold">✓</span><span class="text-gray-600 font-light">「絶品」のような大げさな言葉ではなく、「〇〇産」「証明書付き」のような具体的な事実を書く</span></li><li class="flex items-start gap-3"><span style="color:#c8a97e" class="mt-0.5 flex-shrink-0 font-bold">✓</span><span class="text-gray-600 font-light">複数枚の写真投稿（カルーセル）の最後の1枚は、価格帯・営業時間・予約先をまとめた「お店の情報カード」にする</span></li></ul>
+                    <p class="text-xs text-gray-600 bg-fukuya-warm border border-gray-200 px-4 py-3 mb-2 leading-relaxed"><span class="font-bold text-fukuya-dark">お店の負担：</span>撮影はFukuyaが行い、お店にお願いするのは撮影日の段取りだけです。</p>
+                </div>
+                <div class="border-l-2 pl-5 mb-10" style="border-color:#c8a97e">
+                    <h3 class="text-base md:text-lg font-bold text-fukuya-dark mb-3 leading-snug"><span class="inline-block">④ TikTokは、</span><span class="inline-block">Instagramのリールを転用する</span></h3>
+                    <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed mb-5">TikTokには、Instagramのリールをそのまま活用しています。場所のタグや店名の書き方は、Instagramと同じにそろえています。</p>
+                    <p class="text-xs text-gray-600 bg-fukuya-warm border border-gray-200 px-4 py-3 mb-2 leading-relaxed"><span class="font-bold text-fukuya-dark">お店の負担：</span>新しく撮影する必要はありません。</p>
+                </div>
+                <div class="border-l-2 pl-5 mb-10" style="border-color:#c8a97e">
+                    <h3 class="text-base md:text-lg font-bold text-fukuya-dark mb-3 leading-snug"><span class="inline-block">⑤ 「いいね」だけでなく、</span><span class="inline-block">来店に近い数字を見る</span></h3>
+                    <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed mb-5">効果の確認では、いいね数やフォロワー数だけでなく、投稿がDMやシェアで「送られた数」と、Googleマップで「ルートを調べた数」「電話をかけた数」も毎月見ています。「誰かを誘いたくなったか」「実際に行こうとしたか」に近い数字を見ることで、次に何を変えるかを数字で判断できます。</p>
+                </div>
+                </div>
+                <div class="mb-14">
+                <div class="inline-flex items-center gap-3 mb-4"><span class="gold-line"></span><span class="label-tag text-fukuya-mid tracking-[0.2em]">RESULT</span></div>
+                <h2 class="text-2xl md:text-3xl font-bold text-fukuya-dark mb-6" style="line-height:1.45"><span class="inline-block">結果：AIで調べて来店した</span><span class="inline-block">お客様が出てきた</span></h2>
+                <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed mb-5">最近、来店されたお客様との会話の中で、「AIで調べて、このお店を見つけた」というお話を伺うケースが2組ありました。来店のきっかけをすべて把握しているわけではないので、実際の人数はこれより多いのか少ないのかは分かりません。それでも、Googleマップ・Instagram・グルメサイトを整えてきた取り組みが、新しい探し方をする人にも届き始めたことを示す出来事だと考えています。</p>
+                <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed mb-5">Fukuya自身のサイトでも、同じ考え方で情報を整えています。2026年10〜11月にお問い合わせから契約に至った5件は、打ち合わせでうかがったところ、いずれも主にChatGPTなどのAI検索で当社を知ったとのことでした。</p>
+                <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed mb-5">今後は、お会計時の声かけなどで「来店のきっかけ」を記録し、AI検索から来たお客様の数を、より正確に追っていく予定です。</p>
+                </div>
+                <div class="mb-14">
+                <div class="inline-flex items-center gap-3 mb-4"><span class="gold-line"></span><span class="label-tag text-fukuya-mid tracking-[0.2em]">POINT</span></div>
+                <h2 class="text-2xl md:text-3xl font-bold text-fukuya-dark mb-6" style="line-height:1.45"><span class="inline-block">ほかのお店でも応用できる</span><span class="inline-block">4つのポイント</span></h2>
+                <div class="border-l-2 pl-5 mb-8" style="border-color:#c8a97e">
+                    <h3 class="text-base md:text-lg font-bold text-fukuya-dark mb-3 leading-snug"><span class="inline-block">① まず「どこで調べても</span><span class="inline-block">同じ答え」にする</span></h3>
+                    <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed">店名・住所・電話番号・営業時間・価格帯・予約先を、すべての媒体で一字一句そろえる。いちばん地味ですが、いちばん効果の土台になる作業です。</p>
+                </div>
+                <div class="border-l-2 pl-5 mb-8" style="border-color:#c8a97e">
+                    <h3 class="text-base md:text-lg font-bold text-fukuya-dark mb-3 leading-snug"><span class="inline-block">② メニューと説明は</span><span class="inline-block">「文字で」載せる</span></h3>
+                    <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed">写真やPDFだけのメニューは、人にもAIにも読み取りにくくなります。料理名・価格・一行の説明を、文字で登録しておきましょう。</p>
+                </div>
+                <div class="border-l-2 pl-5 mb-8" style="border-color:#c8a97e">
+                    <h3 class="text-base md:text-lg font-bold text-fukuya-dark mb-3 leading-snug"><span class="inline-block">③ お店を表す「固有の言葉」と</span><span class="inline-block">「使う場面」を書く</span></h3>
+                    <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed">名物料理・食材の産地・お酒の銘柄・最寄り駅といった固有の言葉と、「接待」「一人飲み」「記念日」などの使う場面を、説明文や口コミ返信に自然に入れます。</p>
+                </div>
+                <div class="border-l-2 pl-5 mb-8" style="border-color:#c8a97e">
+                    <h3 class="text-base md:text-lg font-bold text-fukuya-dark mb-3 leading-snug"><span class="inline-block">④ 盛らずに、</span><span class="inline-block">事実を続ける</span></h3>
+                    <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed">大げさな言葉やキーワードの詰め込み、やらせの口コミは逆効果です。自店で撮った写真と具体的な事実を、無理のないペースで続けることが、結果的にいちばん強い材料になります。</p>
+                </div>
+                </div>
+                <div class="mb-12">
+                <div class="inline-flex items-center gap-3 mb-4"><span class="gold-line"></span><span class="label-tag text-fukuya-mid tracking-[0.2em]">SUMMARY</span></div>
+                <h2 class="text-2xl md:text-3xl font-bold text-fukuya-dark mb-6" style="line-height:1.45">まとめ</h2>
+                <p class="text-sm md:text-base text-gray-600 font-light leading-relaxed mb-5">AIがどのお店を紹介するかの仕組みは公開されていません。だからこそ、できるのは「お店を正しく説明できる材料」を、どの媒体でも正確にそろえ、続けることです。この居酒屋で行ったことは、どれも特別な費用をかけずに、日々の運用の中で続けられるものばかりです。</p>
+                </div>
+                <aside class="bg-fukuya-warm border border-gray-200 p-6 md:p-8">
+                    <p class="label-tag mb-3" style="color:#9a8060">FUKUYA</p>
+                    <p class="text-sm md:text-base text-gray-700 font-light leading-relaxed mb-6">Fukuyaでは、InstagramとGoogleマップを中心に、お店の情報を「人にもAIにも伝わる形」に整えるお手伝いをしています。「うちのお店の情報、どこで食い違っている？」という確認からでも大丈夫です。無料の店舗デジタル力診断で、現状を一緒に整理できます。</p>
+                    <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+                        <a href="/sns.html" class="inline-flex items-center justify-center border border-fukuya-dark text-fukuya-dark px-5 py-3 text-xs font-medium tracking-widest hover:bg-fukuya-dark hover:text-white transition-all">SNS運用代行・MEO対策について</a>
+                        <a href="/lp.html" class="inline-flex items-center justify-center border border-fukuya-dark text-fukuya-dark px-5 py-3 text-xs font-medium tracking-widest hover:bg-fukuya-dark hover:text-white transition-all">ホームページ（LP）制作について</a>
+                        <a href="/#contact" class="inline-flex items-center justify-center bg-fukuya-orange text-white px-5 py-3 text-xs font-medium tracking-widest hover:bg-fukuya-accent transition-all">無料診断を予約する →</a>
+                    </div>
+                </aside>
+            </article>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="bg-fukuya-warm">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <div class="text-center mb-10">
+                <span class="label-tag text-gray-400 block mb-3">FAQ</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-fukuya-dark">よくある質問</h2>
+            </div>
+            <div>
+                <details class="group border-b border-gray-200 py-5">
+                    <summary class="flex items-center justify-between cursor-pointer font-bold text-sm md:text-base text-fukuya-dark gap-4">
+                        <span>この取り組みをすれば、AI検索で必ず紹介されますか？</span>
+                        <span class="text-fukuya-orange flex-shrink-0 text-xl font-light transition-transform group-open:rotate-45">＋</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-gray-500 font-light leading-relaxed">お約束はできません。AIがどのお店を紹介するかの仕組みは公開されていないためです。私たちが行うのは、AIや人がお店を調べたときに、正しい情報が見つかる状態を整えることです。</p>
+                </details>
+                <details class="group border-b border-gray-200 py-5">
+                    <summary class="flex items-center justify-between cursor-pointer font-bold text-sm md:text-base text-fukuya-dark gap-4">
+                        <span>お店側の作業は、どのくらい増えますか？</span>
+                        <span class="text-fukuya-orange flex-shrink-0 text-xl font-light transition-transform group-open:rotate-45">＋</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-gray-500 font-light leading-relaxed">撮影日の段取りと、口コミのお願い（声かけ・QRコードの設置）程度です。投稿や情報の更新、口コミへの返信はFukuyaが担当できます。</p>
+                </details>
+                <details class="group border-b border-gray-200 py-5">
+                    <summary class="flex items-center justify-between cursor-pointer font-bold text-sm md:text-base text-fukuya-dark gap-4">
+                        <span>Googleマップの情報を整えるだけでも意味はありますか？</span>
+                        <span class="text-fukuya-orange flex-shrink-0 text-xl font-light transition-transform group-open:rotate-45">＋</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-gray-500 font-light leading-relaxed">あります。Googleマップは来店前に確認されることの多い場所で、情報を正確に埋めるだけでも、お客様が迷わず来店しやすくなります。まずはそこから始めるのもおすすめです。</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- 出典・関連・著者 -->
+    <section class="bg-white">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <div class="mb-12">
+                <div class="inline-flex items-center gap-3 mb-4"><span class="gold-line"></span><span class="label-tag text-fukuya-mid tracking-[0.2em]">SOURCE</span></div>
+                <h2 class="text-2xl md:text-3xl font-bold text-fukuya-dark mb-6" style="line-height:1.45">出典</h2>
+                <ul class="text-sm text-gray-600 font-light leading-relaxed list-disc pl-5 space-y-3">
+                    <li>SOEL株式会社「Instagramと飲食店の情報に関する調査2026」（調査期間：2026年9月29日〜10月1日、全国の20〜59歳 400名、2026年10月13日発表）<br><a href="https://prtimes.jp/main/html/rd/p/000000006.000190796.html" target="_blank" rel="noopener" class="text-fukuya-blue underline break-all hover:text-fukuya-dark transition">https://prtimes.jp/main/html/rd/p/000000006.000190796.html</a></li>
+                    <li>Google Japan ブログ「Google マップの新機能「マップに相談」を日本で提供開始」（2026年8月7日）<br><a href="https://blog.google/intl/ja-jp/products/connect-communicate/japanese-ask-maps/" target="_blank" rel="noopener" class="text-fukuya-blue underline break-all hover:text-fukuya-dark transition">https://blog.google/intl/ja-jp/products/connect-communicate/japanese-ask-maps/</a></li>
+                </ul>
+            </div>
+            <div class="mb-12">
+                <div class="inline-flex items-center gap-3 mb-4"><span class="gold-line"></span><span class="label-tag text-fukuya-mid tracking-[0.2em]">RELATED</span></div>
+                <h2 class="text-2xl md:text-3xl font-bold text-fukuya-dark mb-6" style="line-height:1.45">関連するコラム</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <a href="/column/instagram-only.html" class="block bg-white border border-gray-200 p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all group">
+                        <p class="label-tag text-gray-400 mb-2"><time datetime="2026-12-02">2026.12.02</time></p>
+                        <h3 class="text-sm md:text-base font-bold text-fukuya-dark leading-snug mb-3"><span class="inline-block">飲食店は</span><span class="inline-block">Instagramだけで十分？</span><span class="inline-block">来店前の</span><span class="inline-block">「最後の確認」は</span><span class="inline-block">8割超がInstagramの外</span></h3>
+                        <span class="text-xs font-medium tracking-widest text-fukuya-dark group-hover:text-fukuya-accent transition">記事を読む →</span>
+                    </a>
+                    <a href="/column/google-maps-4-steps.html" class="block bg-white border border-gray-200 p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all group">
+                        <p class="label-tag text-gray-400 mb-2"><time datetime="2026-12-02">2026.12.02</time></p>
+                        <h3 class="text-sm md:text-base font-bold text-fukuya-dark leading-snug mb-3"><span class="inline-block">Googleマップで</span><span class="inline-block">選ばれる飲食店の</span><span class="inline-block">「4つの手入れ」｜</span><span class="inline-block">無料でできる</span><span class="inline-block">MEO対策</span></h3>
+                        <span class="text-xs font-medium tracking-widest text-fukuya-dark group-hover:text-fukuya-accent transition">記事を読む →</span>
+                    </a>
+                </div>
+            </div>
+            <div class="bg-fukuya-warm border border-gray-200 p-6 md:p-8 flex flex-col sm:flex-row items-start gap-5">
+                <div class="flex-shrink-0 w-20 h-20 border border-gray-200 overflow-hidden bg-white">
+                    <img src="/images/profile-avatar.png" alt="代表 寺島久雄のイラスト" class="w-full h-full object-cover" loading="lazy" width="80" height="80">
+                </div>
+                <div>
+                    <p class="label-tag text-fukuya-mid mb-2">ABOUT THE AUTHOR</p>
+                    <p class="font-bold text-fukuya-dark">寺島 久雄</p>
+                    <p class="text-xs text-gray-500 mb-3">（Fukuya Food &amp; SNS Consulting 代表）</p>
+                    <p class="text-sm text-gray-600 font-light leading-relaxed">飲食業界で20年、国内外の店舗で店長・販促責任者を経験。現在も飲食店の現場に立ちながら、飲食店専門のInstagram運用・Googleマップ対策・ホームページ制作を手がける。</p>
+                    <a href="/#profile" class="inline-block mt-3 text-xs text-gray-500 underline hover:text-fukuya-dark transition">運営者について詳しく見る</a>
+                </div>
+            </div>
+            <p class="mt-12 text-center"><a href="/column/" class="text-sm text-gray-500 underline hover:text-fukuya-dark transition">← コラム一覧へ戻る</a></p>
+        </div>
+    </section>
+    <footer class="bg-fukuya-dark text-white py-10 border-t border-gray-800">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+                <a href="/" class="flex items-center gap-x-3 hover:opacity-80 transition">
+                    <img src="/images/fukuya-logo.png" alt="Fukuya" class="h-10 w-auto object-contain">
+                    <span class="flex flex-col leading-tight"><span class="text-sm font-black tracking-tight">Fukuya</span><span class="text-[10px] font-bold text-gray-400 tracking-widest uppercase">Food &amp; SNS Consulting</span></span>
+                </a>
+                <nav class="flex items-center gap-4 flex-wrap justify-center"><a href="/sns.html" class="text-gray-400 text-xs hover:text-white transition">SNS運用代行</a><a href="/lp.html" class="text-gray-400 text-xs hover:text-white transition">LP制作</a><a href="/app.html" class="text-gray-400 text-xs hover:text-white transition">アプリ開発</a><a href="/menu.html" class="text-gray-400 text-xs hover:text-white transition">メニュー作成</a><a href="/column/" class="text-gray-400 text-xs hover:text-white transition">コラム</a><a href="/#faq" class="text-gray-400 text-xs hover:text-white transition">よくある質問</a><a href="/privacy.html" class="text-gray-400 text-xs hover:text-white transition">プライバシーポリシー</a></nav>
+            </div>
+            <div class="mt-6 pt-5 border-t border-gray-800 flex flex-col md:flex-row items-center justify-between gap-3">
+                <p class="text-gray-600 text-xs">&copy; 2025-2026 Fukuya Food &amp; SNS Consulting. All rights reserved.</p>
+                <div class="flex items-center gap-5">
+                    <a href="mailto:info@fukuya-fs.com" class="text-gray-400 text-xs hover:text-white transition">info@fukuya-fs.com</a>
+                    <a href="https://x.com/terajima_fukuya" target="_blank" rel="noopener" class="text-gray-400 text-xs hover:text-white transition">𝕏 @terajima_fukuya</a>
+                    <a href="https://note.com/long_clover8311" target="_blank" rel="noopener" class="text-gray-400 text-xs hover:text-white transition">✎ note</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="/site.js" defer></script>
+    <!-- Cloudflare Web Analytics(Cookie不使用のアクセス解析) --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "07013ec0c4ea451a8a433f3f0cf6f6bb"}'></script>
+</body>
+</html>

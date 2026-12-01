@@ -15,6 +15,10 @@ FAQPage / Article / BreadcrumbList の JSON-LD は表示と同じデータから
   ("h3s", [(見出しHTML, 本文HTML)...])        … 金線つきの h3 の並び
   ("checks", [テキスト...])                   … ✓ の箇条書き
   ("note", テキスト)                          … 小さな注記(出典表記など)
+  ("h3", 見出しHTML, [ブロック...])           … 金線つきの h3 の中に、段落・箇条書きなどを複数置く(事例記事向け)
+  ("burden", テキスト)                        … 「お店の負担：…」の小さな囲み(事例記事向け)
+事例記事は "kicker"(h1 の上の小さなラベル。例: ("事例", "池袋・郷土料理の居酒屋｜…"))と
+"card_label"(一覧・トップのカードでタイトルの前に出すラベル。例: "事例")を指定する。
 一覧・トップページのカードの要約は "card_summary" で個別に指定できる(未指定なら "lead_first")。
 """
 import json, os, re, sys
@@ -145,6 +149,14 @@ def render_blocks(blocks):
             out += checks_(b[1])
         elif kind == "note":
             out += note_(b[1])
+        elif kind == "h3":
+            _, title, inner = b
+            out += (f'''
+                <div class="border-l-2 pl-5 mb-10" style="border-color:#c8a97e">
+                    <h3 class="text-base md:text-lg font-bold text-fukuya-dark mb-3 leading-snug">{title}</h3>'''
+                    + render_blocks(inner).replace("\n                <", "\n                    <") + "\n                </div>")
+        elif kind == "burden":
+            out += f'\n                <p class="text-xs text-gray-600 bg-fukuya-warm border border-gray-200 px-4 py-3 mb-2 leading-relaxed"><span class="font-bold text-fukuya-dark">お店の負担：</span>{b[1]}</p>'
         else:
             raise ValueError(kind)
     return out
@@ -550,6 +562,113 @@ ARTICLES.append({
     "related": ["sns-agency-cost.html", "instagram-only.html"],
 })
 
+
+# ---------------------------------------------------------------- 事例1(2026-12-02)
+GOOGLE_ASK_MAPS = {"text": "Google Japan ブログ「Google マップの新機能「マップに相談」を日本で提供開始」（2026年8月7日）",
+                   "url": "https://blog.google/intl/ja-jp/products/connect-communicate/japanese-ask-maps/",
+                   "name": "Google マップの新機能「マップに相談」を日本で提供開始", "publisher": "Google", "date": "2026-08-07"}
+ARTICLES.append({
+    "seq": 6,
+    "slug": "case-ai-search-izakaya.html",
+    "date": "2026-12-02",
+    "date_ja": "2026年12月2日",
+    "title": "事例：AI検索で見つけて来店するお客様が出てきた、池袋の郷土料理居酒屋の取り組み | Fukuya Food & SNS Consulting",
+    "description": "池袋の郷土料理の居酒屋で、Googleマップ・Instagram・グルメサイトの情報を「AIが正しく読み取れる形」に整えた取り組みを紹介します。お店の負担を増やさずに続けられる工夫と、AI検索で店を知って来店したお客様が出てきた結果、ほかのお店でも応用できるポイントをまとめました。",
+    "h1_text": "AI検索で見つけて来店するお客様が出てきた、池袋の郷土料理居酒屋の取り組み",
+    "h1": ib("AI検索で見つけて", "来店するお客様が", "出てきた、") + "<br class=\"hidden md:inline\">" + ib("池袋の郷土料理居酒屋の", "取り組み"),
+    "card_title": "AI検索で見つけて来店するお客様が出てきた、池袋の郷土料理居酒屋の取り組み",
+    "card_title_html": ib("AI検索で見つけて", "来店するお客様が", "出てきた、", "池袋の郷土料理居酒屋の", "取り組み"),
+    "kicker": ("事例", ib("池袋・郷土料理の居酒屋｜", "Instagram・Googleマップ運用")),
+    "card_label": "事例",
+    "lead_first": "ChatGPTのような対話型のAIに「池袋で〇〇が食べられるお店は？」と聞いて、お店を探す人が出てきています。",
+    "lead_rest": "Fukuyaが支援している池袋の郷土料理の居酒屋では、どこで調べても同じ情報が出てくるように整え、Googleマップ・Instagram・グルメサイトに「お店を正しく説明できる材料」を少しずつ増やしてきました。その結果、来店されたお客様から「AIで調べて見つけた」というお話を伺うケースが出てきています。",
+    "body": [
+        ("h2", "BACKGROUND", ib("AIに「お店を聞く」人が", "増えている"), [
+            ("p", "これまでお店探しといえば、グルメサイトやInstagram、Googleマップで検索するのが中心でした。最近はそこに、ChatGPTのような対話型のAIや、Googleマップの「マップに相談」のように、文章で質問して答えをもらう探し方が加わっています。"),
+            ("p", "ただし、AIがどのお店を、どんな理由で紹介するのかという仕組みは公開されていません。「この方法でAI検索の上位に出せる」と言い切れるものはありません。私たちが取り組んでいるのは、AIがお店を説明しようとしたときに、正しく読み取れる情報がそろっている状態をつくること、つまり「材料を増やす」ことです。"),
+            ("p", "これは、AIのためだけの対策ではありません。SOEL株式会社の調査では、Instagramで見つけたお店に行く前の最後の確認を、8割以上の人がInstagramの外（公式サイト・グルメサイト・Googleマップなど）で行っていました。人が確かめるときにも、AIが読み取るときにも、同じ情報が正しくそろっていることが土台になります。"),
+            ("note", SOEL_NOTE),
+        ]),
+        ("h2", "ACTION", ib("このお店で行った", "取り組み"), [
+            ("p", "支援先は、池袋駅から歩いてすぐの、地方の郷土料理と地酒を出す居酒屋です。Instagram運用とMEO（Googleマップで見つけてもらいやすくする取り組み）をFukuyaが担当しています。行ったことを、5つに分けて紹介します。"),
+            ("h3", ib("① どの媒体でも、", "同じ情報にそろえる"), [
+                ("p", "まず、Googleビジネスプロフィール（Googleマップに表示されるお店の情報）・ホットペッパー・食べログ・Instagramで、店名・住所・電話番号の表記をすべて同じにしました。媒体によって「徒歩2分」「徒歩3分」と揺れていた駅からの距離は一つに統一し、あるグルメサイトで駅の出口が誤って登録されていた点も直しました。"),
+                ("p", "食材の産地も、「〇〇県〇〇市の△△ファーム直送」のように、すべての媒体で同じ書き方にそろえています。営業時間・価格帯・予約の受付先も、どこで調べても同じ答えになるようにしました。"),
+                ("burden", "最初に一度そろえれば、あとは変更があったときに全媒体をまとめて直すだけです。"),
+            ]),
+            ("h3", ib("② Googleマップに、", "AIが読める材料を増やす"), [
+                ("p", "Googleビジネスプロフィールでは、次のことを続けています。"),
+                ("checks", [
+                    "お店の種類（カテゴリ）を具体的に設定する（メインは「居酒屋」、関連する種類をサブに追加）",
+                    "メニューは画像やPDFではなく、「料理名・価格・説明」を文字で登録する",
+                    "説明文や投稿に、名物料理の名前・地酒・最寄り駅など、お店を表す固有の言葉を自然に入れる",
+                    "「接待」「一人飲み」など、どんな場面で使えるお店かを表す言葉も入れる（「〇〇に使えるお店は？」と文章で聞かれたときに、答えの材料になるように）",
+                    "口コミにはすべて、なるべく早く返信する。返信の中にも、料理名や地域名を自然に入れる",
+                    "来店時の声かけと、お会計時のQRコードで、新しい口コミが続けて入るようにする",
+                    "お店で撮った料理・店内・スタッフの写真を、毎月追加する",
+                ]),
+                ("p", "一方で、やらないことも決めています。キーワードを不自然に詰め込むこと、事実と違う書き方、やらせの口コミはしません。Googleビジネスプロフィールの投稿にはハッシュタグを付けず、読みやすさと正確さを優先しています。"),
+                ("p", "また、Googleだけでなく、Microsoftの「Bing Places」にも同じ情報を登録しました。ChatGPTなど、Google以外のサービスを通じてお店を探す人にも、同じ情報が届くようにするためです。"),
+                ("p", "Instagramと同じ話題をGoogleに投稿するときは、2〜3日ずらして出しています。Googleでは営業時間や価格など「実用的な書き方」、Instagramでは料理やお店の背景を伝える「物語の書き方」と、書き分けています。"),
+                ("burden", "口コミ返信は週1回まとめて、写真はInstagram用に撮ったものを使うので、作業はほとんど増えません。"),
+            ]),
+            ("h3", ib("③ Instagramを", "「検索の入口」として整える"), [
+                ("p", "Instagramの公開投稿は、Googleの検索結果にも表示されるようになっています。そこで、投稿そのものが「お店を説明する情報」になるように工夫しています。"),
+                ("checks", [
+                    "キャプション（投稿の文章）の1行目に「店名／最寄り駅／料理名」を書く",
+                    "リール（短い動画）の中で、店名・最寄り駅・価格を、文字と声の両方で伝える",
+                    "位置情報のタグを毎回付ける",
+                    "ハッシュタグは、関係の深いもの5個に絞る",
+                    "「郷土料理と地酒の居酒屋」というテーマから外れない投稿を続け、アカウント全体で「何のお店か」が伝わるようにする",
+                    "写真や動画は、すべてお店で撮ったもの（厨房の音もそのまま使う）。ほかから持ってきた素材や使い回しはしない",
+                    "「絶品」のような大げさな言葉ではなく、「〇〇産」「証明書付き」のような具体的な事実を書く",
+                    "複数枚の写真投稿（カルーセル）の最後の1枚は、価格帯・営業時間・予約先をまとめた「お店の情報カード」にする",
+                ]),
+                ("burden", "撮影はFukuyaが行い、お店にお願いするのは撮影日の段取りだけです。"),
+            ]),
+            ("h3", ib("④ TikTokは、", "Instagramのリールを転用する"), [
+                ("p", "TikTokには、Instagramのリールをそのまま活用しています。場所のタグや店名の書き方は、Instagramと同じにそろえています。"),
+                ("burden", "新しく撮影する必要はありません。"),
+            ]),
+            ("h3", ib("⑤ 「いいね」だけでなく、", "来店に近い数字を見る"), [
+                ("p", "効果の確認では、いいね数やフォロワー数だけでなく、投稿がDMやシェアで「送られた数」と、Googleマップで「ルートを調べた数」「電話をかけた数」も毎月見ています。「誰かを誘いたくなったか」「実際に行こうとしたか」に近い数字を見ることで、次に何を変えるかを数字で判断できます。"),
+            ]),
+        ]),
+        ("h2", "RESULT", ib("結果：AIで調べて来店した", "お客様が出てきた"), [
+            ("p", "最近、来店されたお客様との会話の中で、「AIで調べて、このお店を見つけた」というお話を伺うケースが2組ありました。来店のきっかけをすべて把握しているわけではないので、実際の人数はこれより多いのか少ないのかは分かりません。それでも、Googleマップ・Instagram・グルメサイトを整えてきた取り組みが、新しい探し方をする人にも届き始めたことを示す出来事だと考えています。"),
+            ("p", "Fukuya自身のサイトでも、同じ考え方で情報を整えています。2026年10〜11月にお問い合わせから契約に至った5件は、打ち合わせでうかがったところ、いずれも主にChatGPTなどのAI検索で当社を知ったとのことでした。"),
+            ("p", "今後は、お会計時の声かけなどで「来店のきっかけ」を記録し、AI検索から来たお客様の数を、より正確に追っていく予定です。"),
+        ]),
+        ("h2", "POINT", ib("ほかのお店でも応用できる", "4つのポイント"), [
+            ("h3s", [
+                (ib("① まず「どこで調べても", "同じ答え」にする"),
+                 "店名・住所・電話番号・営業時間・価格帯・予約先を、すべての媒体で一字一句そろえる。いちばん地味ですが、いちばん効果の土台になる作業です。"),
+                (ib("② メニューと説明は", "「文字で」載せる"),
+                 "写真やPDFだけのメニューは、人にもAIにも読み取りにくくなります。料理名・価格・一行の説明を、文字で登録しておきましょう。"),
+                (ib("③ お店を表す「固有の言葉」と", "「使う場面」を書く"),
+                 "名物料理・食材の産地・お酒の銘柄・最寄り駅といった固有の言葉と、「接待」「一人飲み」「記念日」などの使う場面を、説明文や口コミ返信に自然に入れます。"),
+                (ib("④ 盛らずに、", "事実を続ける"),
+                 "大げさな言葉やキーワードの詰め込み、やらせの口コミは逆効果です。自店で撮った写真と具体的な事実を、無理のないペースで続けることが、結果的にいちばん強い材料になります。"),
+            ]),
+        ]),
+        ("h2", "SUMMARY", "まとめ", [
+            ("p", "AIがどのお店を紹介するかの仕組みは公開されていません。だからこそ、できるのは「お店を正しく説明できる材料」を、どの媒体でも正確にそろえ、続けることです。この居酒屋で行ったことは、どれも特別な費用をかけずに、日々の運用の中で続けられるものばかりです。"),
+        ]),
+    ],
+    "guide": {"text": "Fukuyaでは、InstagramとGoogleマップを中心に、お店の情報を「人にもAIにも伝わる形」に整えるお手伝いをしています。「うちのお店の情報、どこで食い違っている？」という確認からでも大丈夫です。無料の店舗デジタル力診断で、現状を一緒に整理できます。",
+              "links": [("/sns.html", "SNS運用代行・MEO対策について", False), ("/lp.html", "ホームページ（LP）制作について", False), CONTACT_LINK]},
+    "faq": [
+        ("この取り組みをすれば、AI検索で必ず紹介されますか？", "お約束はできません。AIがどのお店を紹介するかの仕組みは公開されていないためです。私たちが行うのは、AIや人がお店を調べたときに、正しい情報が見つかる状態を整えることです。"),
+        ("お店側の作業は、どのくらい増えますか？", "撮影日の段取りと、口コミのお願い（声かけ・QRコードの設置）程度です。投稿や情報の更新、口コミへの返信はFukuyaが担当できます。"),
+        ("Googleマップの情報を整えるだけでも意味はありますか？", "あります。Googleマップは来店前に確認されることの多い場所で、情報を正確に埋めるだけでも、お客様が迷わず来店しやすくなります。まずはそこから始めるのもおすすめです。"),
+    ],
+    "sources": [
+        dict(SRC_SOEL_IG, text="SOEL株式会社「Instagramと飲食店の情報に関する調査2026」（調査期間：2026年9月29日〜10月1日、全国の20〜59歳 400名、2026年10月13日発表）"),
+        GOOGLE_ASK_MAPS,
+    ],
+    "related": ["instagram-only.html", "google-maps-4-steps.html"],
+})
+
 BY_SLUG = {a["slug"]: a for a in ARTICLES}
 
 
@@ -595,7 +714,7 @@ def sources_html(sources):
 def related_card(a):
     return f'''
                     <a href="/column/{a["slug"]}" class="block bg-white border border-gray-200 p-5 hover:shadow-lg hover:-translate-y-0.5 transition-all group">
-                        <p class="label-tag text-gray-400 mb-2"><time datetime="{a["date"]}">{a["date"].replace("-", ".")}</time></p>
+                        <p class="label-tag text-gray-400 mb-2"><time datetime="{a["date"]}">{a["date"].replace("-", ".")}</time></p>{card_label_html(a, "                        ")}
                         <h3 class="text-sm md:text-base font-bold text-fukuya-dark leading-snug mb-3">{a["card_title_html"]}</h3>
                         <span class="text-xs font-medium tracking-widest text-fukuya-dark group-hover:text-fukuya-accent transition">記事を読む →</span>
                     </a>'''
@@ -610,6 +729,22 @@ def related_html(a):
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">{cards}
                 </div>
             </div>'''
+
+
+def kicker_html(a):
+    """事例記事の h1 の上に出す小さなラベル(未指定の記事では何も出さない)"""
+    if not a.get("kicker"):
+        return ""
+    tag, text = a["kicker"]
+    return (f'\n                <p class="text-xs text-gray-500 font-light mb-4 leading-relaxed">'
+            f'<span class="inline-block bg-fukuya-dark text-white text-[10px] font-bold px-2 py-0.5 tracking-wider mr-2 align-middle">{tag}</span>{text}</p>')
+
+
+def card_label_html(a, indent):
+    """一覧・トップのカードで、タイトルの前に出す小さなラベル(未指定の記事では何も出さない)"""
+    if not a.get("card_label"):
+        return ""
+    return f'\n{indent}<p class="label-tag mb-2" style="color:#9a8060">{a["card_label"]}</p>'
 
 
 def build_article(a):
@@ -635,7 +770,7 @@ def build_article(a):
     <section class="bg-white" style="padding-top:3rem">
         <div class="container mx-auto px-6 max-w-3xl">
             <article>
-                <div class="inline-flex items-center gap-3 mb-5"><span class="gold-line"></span><span class="label-tag text-fukuya-mid tracking-[0.2em]">COLUMN</span></div>
+                <div class="inline-flex items-center gap-3 mb-5"><span class="gold-line"></span><span class="label-tag text-fukuya-mid tracking-[0.2em]">COLUMN</span></div>{kicker_html(a)}
                 <h1 class="text-2xl md:text-4xl font-bold text-fukuya-dark mb-6" style="line-height:1.45">{a["h1"]}</h1>
                 <p class="text-xs text-gray-400 font-light border-l-2 pl-3 mb-10 leading-relaxed" style="border-color:#9a8060"><span class="inline-block mr-4">公開日：<time datetime="{a["date"]}">{a["date_ja"]}</time></span><span class="inline-block">執筆：寺島 久雄（Fukuya Food &amp; SNS Consulting 代表）</span></p>{article_body(a)}
             </article>
@@ -684,7 +819,7 @@ def article_card(a, heading="h2"):
     """一覧ページ・トップページ共通の記事カード(リンク先はルート相対)"""
     return f'''
                 <a href="/column/{a["slug"]}" class="block bg-white border border-gray-200 p-6 md:p-8 hover:shadow-lg hover:-translate-y-0.5 transition-all group">
-                    <p class="label-tag text-gray-400 mb-3"><time datetime="{a["date"]}">{a["date"].replace("-", ".")}</time></p>
+                    <p class="label-tag text-gray-400 mb-3"><time datetime="{a["date"]}">{a["date"].replace("-", ".")}</time></p>{card_label_html(a, "                    ")}
                     <{heading} class="text-base md:text-lg font-bold text-fukuya-dark leading-snug mb-3">{a["card_title_html"]}</{heading}>
                     <p class="text-sm text-gray-500 font-light leading-relaxed mb-4">{a.get("card_summary", a["lead_first"])}</p>
                     <span class="text-xs font-medium tracking-widest text-fukuya-dark group-hover:text-fukuya-accent transition">記事を読む →</span>
