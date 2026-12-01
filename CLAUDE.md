@@ -56,7 +56,11 @@ https://fukuya-fs.com — 飲食店専門のSNS・MEOコンサルティング「
 - 送信者メール欄は `name="email"` のままにする(FormSubmitが自動でReply-Toに設定する)
 - 項目順(=通知メールの表の順): category → 店舗名(必須) → エリア(必須) → name → email → 何で知ったか(任意。質問文「Fukuyaを何で知りましたか？」、選択肢 Google検索/Googleマップ/ChatGPTなどのAI/Instagram/note/ご紹介/その他。2026-12-02に旧「きっかけ」欄を置き換え) → AIへの質問(任意。AIに何と聞いたかを集める。2026-11-24追加) → message → 流入元(hidden。`site.js` が自動入力)。`_honey` はラベルなし・`style="display:none"` の単独input(2026-10-15スパム対策)
 
-- **送信方法(2026-12-02〜): AJAX(非同期)送信。** index.html 末尾の script が submit を止め、`https://formsubmit.co/ajax/info@fukuya-fs.com` へ fetch で送る(body は URLSearchParams=フォームの並び順のまま、headers は `Accept: application/json` のみ、`keepalive: true`、`_next` は送らない)。ボタンを押した瞬間にフォームを隠して同じ場所に完了表示(`#contact-result`、文面は thanks.html と同じ)を出し、裏で送信する。送信前に `reportValidity()` で必須チェック、流入元が空なら sessionStorage から補完。`_honey` に値があれば送信せず完了表示のみ。**失敗時(通信エラー・HTTPエラー・30秒タイムアウト・応答の success が true 以外)だけ**エラー表示に差し替え、入力を残したままフォームを再表示し「もう一度送信する」ボタンを出す。送信中はボタンを無効化(二重送信防止)。form の `action`(通常エンドポイント)と `_next` は JavaScript が動かない環境向けの保険として残している
+- **送信方法(2026-12-02〜): AJAX(非同期)送信。** index.html 末尾の script が submit を止め、`https://formsubmit.co/ajax/info@fukuya-fs.com` へ fetch で送る(body は URLSearchParams=フォームの並び順のまま、headers は `Accept: application/json` のみ、`keepalive: true`、`_next` は送らない)。ボタンを押した瞬間にフォームを隠して同じ場所に完了表示(`#contact-result`、文面は thanks.html と同じ+「1営業日以内に返信がない場合は info@ へ」の一文)を出し、裏で送信する。送信前に `reportValidity()` で必須チェック、流入元が空なら sessionStorage から補完、`_honey` に値があれば送信せず完了表示のみ、送信中はボタン無効化(二重送信防止)。form の `action`(通常エンドポイント)と `_next` は JavaScript が動かない環境向けの保険として残している
+- **判定ルール(2026-12-02改定):** FormSubmit は応答が遅い・522 を返すことがあり、30秒で失敗扱いにしていた頃に「エラー表示なのに実際はメールが届いていた」誤表示が起きた。そのため、ブラウザ側では届いたかを判定できない前提で作っている
+  - エラー表示(`data-state="error"`、入力を残してフォーム再表示+「もう一度送信する」)にするのは**確実に送れていない場合だけ**: 送信時点で `navigator.onLine === false`、または応答 JSON が `success` を false / "false" と明示した場合
+  - それ以外(45秒タイムアウト・HTTPエラー・JSONでない応答・fetch の TypeError など**届いたか不明**)は完了表示のまま変えず、**5秒後に1回だけ自動再送**する。再送時は件名(`_subject`)を「【Fukuya】サイトからのお問い合わせ（自動再送）」に変える。再送の結果にかかわらず画面は完了表示のまま
+  - タイムアウトしても元の送信は abort しない(keepalive のまま走らせ続ける)。そのため同じ問い合わせが通常の件名と「（自動再送）」付きの件名で**重複して届くことがある**(許容)
 - 動作確認は、ブラウザ上で fetch を差し替えて外部に送らずに行う(本番への実送信テストはユーザーが行う)
 - GitHub Pages は POST を受け付けない(405)ため、Netlify Forms などサーバー側で受ける仕組みは使えない(2026-12-02 確認)
 

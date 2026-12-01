@@ -1538,6 +1538,7 @@
                         <h3 class="text-2xl md:text-3xl font-bold text-fukuya-dark mb-5" style="letter-spacing:0.06em">送信が完了しました</h3>
                         <div class="w-10 h-px bg-gray-200 mx-auto mb-6"></div>
                         <p class="text-sm md:text-base text-gray-500 font-light leading-relaxed"><span class="inline-block">お問い合わせいただきありがとうございます。</span><br><span class="inline-block">内容を確認のうえ、</span><span class="inline-block"><strong class="text-fukuya-dark font-medium">1営業日以内</strong>にご返信いたします。</span><br><span class="inline-block">今しばらくお待ちください。</span></p>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed mt-5"><span class="inline-block">1営業日以内に返信がない場合は、</span><span class="inline-block">お手数ですが</span><span class="inline-block"><a href="mailto:info@fukuya-fs.com" class="text-fukuya-dark underline">info@fukuya-fs.com</a> へ</span><span class="inline-block">直接ご連絡ください。</span></p>
                     </div>
                     <div data-state="error" class="hidden pb-8 mb-8 border-b border-gray-100">
                         <span class="label-tag text-gray-400 block mb-4">ERROR</span>
@@ -1729,14 +1730,20 @@
     </script>
     <script>
         // お問い合わせフォーム: FormSubmit の AJAX エンドポイントへ非同期送信(ページ遷移なし)
-        // 送信した瞬間に完了表示を出し、裏で送る。失敗(通信エラー・HTTPエラー・30秒タイムアウト・success が true 以外)のときだけ
-        // エラー表示に差し替えて、入力内容を残したままフォームを再表示する。JavaScript が動かない環境では form の action で従来どおり送信される。
+        // FormSubmit は応答が遅い・522 等を返すことがあり、その場合ブラウザ側では「届いたか」を判定できない。そのため:
+        //  - 送信した瞬間に完了表示を出す
+        //  - エラー表示にするのは「確実に送れていない」場合だけ(送信時点でオフライン / 応答の JSON が success=false を明示)
+        //  - それ以外(タイムアウト45秒・HTTPエラー・通信エラーなど届いたか不明)は完了表示のまま、5秒後に1回だけ自動再送する
+        //    (件名に「(自動再送)」を付ける。元の送信は止めずに走らせ続けるので、重複して届くことは許容)
+        // JavaScript が動かない環境では form の action で従来どおり送信される。
         (function () {
             var form = document.getElementById('contact-form');
             var panel = document.getElementById('contact-result');
             if (!form || !panel || !window.fetch || !window.URLSearchParams || !window.FormData) return;
             var ENDPOINT = 'https://formsubmit.co/ajax/info@fukuya-fs.com';
-            var TIMEOUT_MS = 30000;
+            var TIMEOUT_MS = 45000;          // ここまで応答がなければ「不明」とみなし、自動再送に回す(元の送信は止めない)
+            var RETRY_DELAY_MS = 5000;
+            var RETRY_SUBJECT = '【Fukuya】サイトからのお問い合わせ（自動再送）';
             var doneBox = panel.querySelector('[data-state="done"]');
             var errorBox = panel.querySelector('[data-state="error"]');
             var retryBtn = document.getElementById('contact-retry');
@@ -1763,10 +1770,35 @@
             }
 
             function fail() {
+                // 「確実に送れていない」ときだけ: エラー表示にして、入力を残したままフォームを再表示
                 sending = false;
                 if (submitBtn) submitBtn.disabled = false;
                 form.classList.remove('hidden');
                 showPanel('error');
+            }
+
+            function buildBody(pairs, subject) {
+                var body = new URLSearchParams();
+                pairs.forEach(function (p) { body.append(p[0], p[0] === '_subject' && subject ? subject : p[1]); });
+                return body;
+            }
+
+            // 1回送信して 'ok'(success=true) / 'rejected'(success=false を明示) / 'unknown'(届いたか不明) のいずれかを返す
+            function send(body) {
+                return new Promise(function (resolve) {
+                    var settled = false;
+                    function done(result) { if (!settled) { settled = true; clearTimeout(timer); resolve(result); } }
+                    var timer = setTimeout(function () { done('unknown'); }, TIMEOUT_MS);   // abort はしない
+                    fetch(ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json' }, body: body, keepalive: true })
+                        .then(function (res) {
+                            return res.json().then(function (data) {
+                                var flag = data ? data.success : undefined;
+                                if (flag === false || flag === 'false') return done('rejected');
+                                if (res.ok && (flag === true || flag === 'true')) return done('ok');
+                                done('unknown');
+                            }, function () { done('unknown'); });                           // JSON でない応答(522 等)
+                        }, function () { done('unknown'); });                               // 通信エラー(TypeError など)
+                });
             }
 
             form.addEventListener('submit', function (ev) {
@@ -1774,6 +1806,8 @@
                 if (sending) return;                       // 二重送信防止
                 if (!form.reportValidity()) return;        // 必須チェック NG ならここで止める
                 ensureSource();
+                if (navigator.onLine === false) { fail(); return; }   // 確実に送れない: オフライン
+
                 sending = true;
                 if (submitBtn) submitBtn.disabled = true;
                 form.classList.add('hidden');
@@ -1783,39 +1817,15 @@
                 if (honey && honey.value) return;          // ボット: 送信せず完了表示だけ
 
                 // フォームの並び順のまま送る(通知メールの表の順になる)。_next は AJAX では不要
-                var body = new URLSearchParams();
-                new FormData(form).forEach(function (value, key) { if (key !== '_next') body.append(key, value); });
+                var pairs = [];
+                new FormData(form).forEach(function (value, key) { if (key !== '_next') pairs.push([key, value]); });
 
-                var settled = false;
-                var ctrl = window.AbortController ? new AbortController() : null;
-                var timer = setTimeout(function () {
-                    if (settled) return;
-                    settled = true;
-                    if (ctrl) ctrl.abort();
-                    fail();
-                }, TIMEOUT_MS);
-                var opts = { method: 'POST', headers: { 'Accept': 'application/json' }, body: body, keepalive: true };
-                if (ctrl) opts.signal = ctrl.signal;
-
-                fetch(ENDPOINT, opts)
-                    .then(function (res) {
-                        if (!res.ok) throw new Error('HTTP ' + res.status);
-                        return res.json();
-                    })
-                    .then(function (data) {
-                        var ok = data && (data.success === true || data.success === 'true');
-                        if (!ok) throw new Error('not success');
-                        if (settled) return;
-                        settled = true;
-                        clearTimeout(timer);
-                        sending = false;                   // 成功: 完了表示のまま何もしない
-                    })
-                    .catch(function () {
-                        if (settled) return;
-                        settled = true;
-                        clearTimeout(timer);
-                        fail();
-                    });
+                send(buildBody(pairs)).then(function (result) {
+                    if (result === 'ok') { sending = false; return; }       // 成功: 完了表示のまま
+                    if (result === 'rejected') { fail(); return; }          // 明示的に拒否された: エラー表示
+                    // 届いたか不明: 完了表示のまま、5秒後に1回だけ自動再送(結果にかかわらず画面は変えない)
+                    setTimeout(function () { send(buildBody(pairs, RETRY_SUBJECT)); }, RETRY_DELAY_MS);
+                });
             });
 
             if (retryBtn) retryBtn.addEventListener('click', function () {
