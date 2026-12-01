@@ -70,6 +70,11 @@
 - 解約後は? → アカウントと投稿はすべてお店の資産として残る
 - 全文: https://fukuya-fs.com/#faq
 
+## コラム
+
+- [飲食店はInstagramだけで十分？来店前の「最後の確認」は8割超がInstagramの外](https://fukuya-fs.com/column/instagram-only.html) — SOEL株式会社の2026年調査をもとに、Instagramで見つけた飲食店の来店前の最終確認先は82%がInstagramの外(公式サイト32%・グルメサイト28%・Googleマップ22%)で、情報がInstagramだけの店を見送った人は84%に上ることを紹介し、価格・営業時間・場所をInstagramの外にもそろえる対策を解説した記事。
+- [コラム一覧](https://fukuya-fs.com/column/)
+
 ## リンク
 
 - [公式サイト](https://fukuya-fs.com/)

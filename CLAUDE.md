@@ -13,6 +13,7 @@ https://fukuya-fs.com — 飲食店専門のSNS・MEOコンサルティング「
 - `index.html` — サイト全体(マークアップ・スタイル・JSすべてこの1ファイルに集約)
 - `thanks.html` — フォーム送信後のサンクスページ
 - `sns.html` / `lp.html` / `app.html` / `menu.html` — サービス別ページ(2026-09-03新設。検索語の受け皿)。**手で編集せず `tools/gen_service_pages.py` のPAGESデータを直して `python tools/gen_service_pages.py` で再生成する**(FAQPage/Service/Breadcrumb JSON-LDは同一データから自動生成されるため常に一致)。価格・エリア・プラン内容を変えたらindex.html・llms.txtと同時にこちらも更新
+- `column/index.html`・`column/*.html` — コラム(2026-12-02新設。AI検索・Google検索で質問に引用されるための記事)。**手で編集せず `tools/gen_column.py` の ARTICLES にデータを足して `python tools/gen_column.py` で生成する**(ヘッダー・フッター・`<head>` は gen_service_pages.py の部品を再利用し、リンクはルート相対 `/...` に変換。Article/FAQPage/BreadcrumbList JSON-LD は表示と同じデータから生成)。URLは `/column/` と `/column/<slug>.html` の形で統一し、`/column/index.html` へのリンクは作らない。記事を追加したら sitemap.xml・llms.txt の「コラム」節・トップページの `#column` のカードも更新する。調査データを引用するときは出典ページで数値を照合し、出典元の指定する表記(例: 「SOEL株式会社調べ」)を表の下に入れる
 - `privacy.html` — プライバシーポリシー+免責事項(フォーム脇とフッターからリンク)。特商法表記はオンライン決済がないため意図的に未掲載(住所・電話の公開回避)。アプリ正式リリース時は利用規約・アプリ用ポリシー等が別途必要
 - `styles.css` — スクロールバー等の補助スタイルのみ(ほぼ未使用。主要スタイルはindex.html内)
 - `images/fukuya-logo.png` — ロゴ(168×168px。元の2048px版は必要ならユーザーに確認)
@@ -28,7 +29,7 @@ https://fukuya-fs.com — 飲食店専門のSNS・MEOコンサルティング「
 
 - **Tailwind CSS を CDN(`cdn.tailwindcss.com`)で読み込み**、`<head>` 内のインラインスクリプトで `tailwind.config` を定義。カスタムカラーは `fukuya-*`(dark / orange / blue など)、アニメーションは float / fadeUp / kenburns
 - **AOS(Animate On Scroll)** をCDNで読み込み、末尾の `<script>` で初期化。スクロールアニメーションは `data-aos` 属性で制御
-- セクション構成(id): ヒーロー → `glance`(一目でわかるFukuya: 事業の定義文+料金/経験/エリア/返信目安の4タイル。AI検索経由の訪問者向け、2026-10-22新設) → `pain` → `worldview` → `results`(実績: クライアント2店舗のInstagramインサイト実測値。2026-10-23新設) → `pricing`(SNSプラン) → `lp`(LP制作。AIO標準搭載の訴求バンドあり) → `apps` → `menu`(メニュー作成) → `reasons` → `promises` → `profile` → `faq` → `contact`(フォーム前に「お問い合わせの流れ」3ステップあり)。※2026-08-02にサービス順を「SNS→LP→アプリ→メニュー」に再編。旧id `spots` は廃止
+- セクション構成(id): ヒーロー → `glance`(一目でわかるFukuya: 事業の定義文+料金/経験/エリア/返信目安の4タイル。AI検索経由の訪問者向け、2026-10-22新設) → `pain` → `worldview` → `results`(実績: クライアント2店舗のInstagramインサイト実測値。2026-10-23新設) → `pricing`(SNSプラン) → `lp`(LP制作。AIO標準搭載の訴求バンドあり) → `apps` → `menu`(メニュー作成) → `reasons` → `promises` → `profile` → `faq` → `column`(コラムの最新記事カード。2026-12-02新設) → `contact`(フォーム前に「お問い合わせの流れ」3ステップあり)。※2026-08-02にサービス順を「SNS→LP→アプリ→メニュー」に再編。旧id `spots` は廃止
 - **モバイルファースト(2026-10-22):** スマホ(375px)での不自然な改行を防ぐため、見出し・短文・価格表ラベルは文節ごとに `<span class="inline-block">…</span>` で囲む方針(`h1,h2,h3 { text-wrap: balance }` も併用)。価格表の金額側は `whitespace-nowrap`、ラベル側は折返し可。テキストを編集したら必ず375px幅で確認すること。スマホには固定CTAバー(`#mobile-cta`、スクロール500px以降に表示、`#contact`・フッター表示中は非表示)がある
 - **構造化データ(2026-10-22刷新):** 事業者情報は `@graph` で Organization(ProfessionalService)/Person/WebSite/WebPage を `@id` で連結し、`hasOfferCatalog` に全サービス価格を保持。価格・サービス変更時はここも更新し、WebPageの `dateModified` を更新する
 - **実績セクションのポリシー(2026-10-23):** 店名は出さず「赤坂のフレンチレストラン様」「池袋の居酒屋様」のように地名+業態で表記(クライアントの了承取得済み)。数値はInstagramインサイトの実測値をそのまま載せ、加工しない・成果を保証しない注記を必ず残す。前期間比がマイナスの店舗は比較%を載せず絶対値で示す(隠すのではなく「比較を載せない」だけ。聞かれたら正直に説明)。グラフ画像は `images/insight-case*.webp`(スクショからグラフ部分のみ切り出し、サムネイル・投稿文・アカウント名を含めない)。数値更新時はllms.txtの「実績」節も同期

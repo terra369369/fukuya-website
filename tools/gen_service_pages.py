@@ -13,7 +13,7 @@ NAV = [("index.html", "トップ"), ("sns.html", "SNS運用代行"), ("lp.html",
 CHECK = '<span style="color:#c8a97e" class="mt-0.5 flex-shrink-0 font-bold">✓</span>'
 
 def head(p):
-    ld = [p["service_ld"], p["faq_ld"], p["breadcrumb_ld"]]
+    ld = p.get("ld") or [p["service_ld"], p["faq_ld"], p["breadcrumb_ld"]]
     ld_html = "\n".join(f'    <script type="application/ld+json">\n{json.dumps(d, ensure_ascii=False, indent=4)}\n    </script>' for d in ld)
     return f'''<!DOCTYPE html>
 <html lang="ja" class="scroll-smooth">
@@ -25,7 +25,7 @@ def head(p):
     <link rel="canonical" href="{BASE}/{p["file"]}">
     <link rel="icon" type="image/png" href="images/fukuya-logo.png">
     <link rel="apple-touch-icon" href="images/fukuya-logo.png">
-    <meta property="og:type" content="article">
+    <meta property="og:type" content="{p.get("og_type", "article")}">
     <meta property="og:site_name" content="Fukuya Food &amp; SNS Consulting">
     <meta property="og:title" content="{html.escape(p["og_title"])}">
     <meta property="og:description" content="{html.escape(p["description"])}">
@@ -281,7 +281,7 @@ def footer():
                     <img src="images/fukuya-logo.png" alt="Fukuya" class="h-10 w-auto object-contain">
                     <span class="flex flex-col leading-tight"><span class="text-sm font-black tracking-tight">Fukuya</span><span class="text-[10px] font-bold text-gray-400 tracking-widest uppercase">Food &amp; SNS Consulting</span></span>
                 </a>
-                <nav class="flex items-center gap-4 flex-wrap justify-center">{links}<a href="index.html#faq" class="text-gray-400 text-xs hover:text-white transition">よくある質問</a><a href="privacy.html" class="text-gray-400 text-xs hover:text-white transition">プライバシーポリシー</a></nav>
+                <nav class="flex items-center gap-4 flex-wrap justify-center">{links}<a href="/column/" class="text-gray-400 text-xs hover:text-white transition">コラム</a><a href="index.html#faq" class="text-gray-400 text-xs hover:text-white transition">よくある質問</a><a href="privacy.html" class="text-gray-400 text-xs hover:text-white transition">プライバシーポリシー</a></nav>
             </div>
             <div class="mt-6 pt-5 border-t border-gray-800 flex flex-col md:flex-row items-center justify-between gap-3">
                 <p class="text-gray-600 text-xs">&copy; 2025-2026 Fukuya Food &amp; SNS Consulting. All rights reserved.</p>
@@ -635,7 +635,8 @@ PAGES.append({
                              BASE + "/menu.html", [("メニュー作成（撮影込み）", "35000")], AREA4),
 })
 
-for p in PAGES:
+if __name__ == "__main__":
+  for p in PAGES:
     out = build(p)
     with open(f"{OUT}\\{p['file']}", "w", encoding="utf-8", newline="\n") as f:
         f.write(out)
