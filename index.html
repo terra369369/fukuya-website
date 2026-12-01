@@ -1528,7 +1528,26 @@
                 </li>
             </ol>
             <div class="bg-white rounded-3xl shadow-2xl border border-blue-50 p-8 md:p-12" data-aos="fade-up" data-aos-delay="100">
-                <form method="POST" action="https://formsubmit.co/info@fukuya-fs.com">
+                <!-- 送信結果の表示(非同期送信。フォームと同じ場所に出す) -->
+                <div id="contact-result" class="hidden text-center" role="status" aria-live="polite" tabindex="-1">
+                    <div data-state="done" class="py-6">
+                        <div class="w-16 h-16 mx-auto mb-8 bg-fukuya-dark flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <span class="label-tag text-gray-400 block mb-4">THANK YOU</span>
+                        <h3 class="text-2xl md:text-3xl font-bold text-fukuya-dark mb-5" style="letter-spacing:0.06em">送信が完了しました</h3>
+                        <div class="w-10 h-px bg-gray-200 mx-auto mb-6"></div>
+                        <p class="text-sm md:text-base text-gray-500 font-light leading-relaxed"><span class="inline-block">お問い合わせいただきありがとうございます。</span><br><span class="inline-block">内容を確認のうえ、</span><span class="inline-block"><strong class="text-fukuya-dark font-medium">1営業日以内</strong>にご返信いたします。</span><br><span class="inline-block">今しばらくお待ちください。</span></p>
+                    </div>
+                    <div data-state="error" class="hidden pb-8 mb-8 border-b border-gray-100">
+                        <span class="label-tag text-gray-400 block mb-4">ERROR</span>
+                        <h3 class="text-xl md:text-2xl font-bold text-fukuya-dark mb-4" style="letter-spacing:0.06em">送信できませんでした</h3>
+                        <p class="text-sm text-gray-500 font-light leading-relaxed mb-6"><span class="inline-block">お手数ですが、もう一度お試しいただくか</span><span class="inline-block"><a href="mailto:info@fukuya-fs.com" class="text-fukuya-dark underline">info@fukuya-fs.com</a> へ</span><span class="inline-block">直接メールでご連絡ください。</span><br><span class="inline-block text-xs text-gray-400 mt-2">入力いただいた内容は、下のフォームに残っています。</span></p>
+                        <button type="button" id="contact-retry" class="inline-flex items-center justify-center gap-2 bg-fukuya-orange text-white px-8 py-3.5 rounded-full font-black text-sm hover:bg-orange-600 transition-all">もう一度送信する</button>
+                    </div>
+                </div>
+                <!-- action と _next は、JavaScript が動かない環境向けの保険(通常は下の script が AJAX で送信する) -->
+                <form id="contact-form" method="POST" action="https://formsubmit.co/info@fukuya-fs.com">
                     <input type="hidden" name="_subject" value="【Fukuya】サイトからのお問い合わせ">
                     <input type="hidden" name="_next" value="https://fukuya-fs.com/thanks.html">
                     <!-- _captcha=false は維持。この行を外すとFormSubmitはreCAPTCHAが既定で有効になるため、当面はhoneypot(_honey)のみでスパム対策する -->
@@ -1707,6 +1726,103 @@
         }
         window.addEventListener('scroll', updateCta, { passive: true });
         updateCta();
+    </script>
+    <script>
+        // お問い合わせフォーム: FormSubmit の AJAX エンドポイントへ非同期送信(ページ遷移なし)
+        // 送信した瞬間に完了表示を出し、裏で送る。失敗(通信エラー・HTTPエラー・30秒タイムアウト・success が true 以外)のときだけ
+        // エラー表示に差し替えて、入力内容を残したままフォームを再表示する。JavaScript が動かない環境では form の action で従来どおり送信される。
+        (function () {
+            var form = document.getElementById('contact-form');
+            var panel = document.getElementById('contact-result');
+            if (!form || !panel || !window.fetch || !window.URLSearchParams || !window.FormData) return;
+            var ENDPOINT = 'https://formsubmit.co/ajax/info@fukuya-fs.com';
+            var TIMEOUT_MS = 30000;
+            var doneBox = panel.querySelector('[data-state="done"]');
+            var errorBox = panel.querySelector('[data-state="error"]');
+            var retryBtn = document.getElementById('contact-retry');
+            var submitBtn = form.querySelector('button[type="submit"]');
+            var sending = false;
+
+            function showPanel(state) {
+                panel.classList.remove('hidden');
+                doneBox.classList.toggle('hidden', state !== 'done');
+                errorBox.classList.toggle('hidden', state !== 'error');
+                // ページ上部へは飛ばさず、表示が画面内に収まる位置へ
+                panel.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                try { panel.focus({ preventScroll: true }); } catch (e) {}
+            }
+
+            function ensureSource() {
+                // 流入元(site.js が自動入力)が送信時点で入っていることを確認する
+                var f = form.querySelector('input[name="流入元"]');
+                if (!f) return;
+                if (!f.value || f.value === '不明') {
+                    try { var v = sessionStorage.getItem('fukuya_source'); if (v) f.value = v; } catch (e) {}
+                }
+                if (!f.value) f.value = '不明';
+            }
+
+            function fail() {
+                sending = false;
+                if (submitBtn) submitBtn.disabled = false;
+                form.classList.remove('hidden');
+                showPanel('error');
+            }
+
+            form.addEventListener('submit', function (ev) {
+                ev.preventDefault();
+                if (sending) return;                       // 二重送信防止
+                if (!form.reportValidity()) return;        // 必須チェック NG ならここで止める
+                ensureSource();
+                sending = true;
+                if (submitBtn) submitBtn.disabled = true;
+                form.classList.add('hidden');
+                showPanel('done');
+
+                var honey = form.querySelector('input[name="_honey"]');
+                if (honey && honey.value) return;          // ボット: 送信せず完了表示だけ
+
+                // フォームの並び順のまま送る(通知メールの表の順になる)。_next は AJAX では不要
+                var body = new URLSearchParams();
+                new FormData(form).forEach(function (value, key) { if (key !== '_next') body.append(key, value); });
+
+                var settled = false;
+                var ctrl = window.AbortController ? new AbortController() : null;
+                var timer = setTimeout(function () {
+                    if (settled) return;
+                    settled = true;
+                    if (ctrl) ctrl.abort();
+                    fail();
+                }, TIMEOUT_MS);
+                var opts = { method: 'POST', headers: { 'Accept': 'application/json' }, body: body, keepalive: true };
+                if (ctrl) opts.signal = ctrl.signal;
+
+                fetch(ENDPOINT, opts)
+                    .then(function (res) {
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        return res.json();
+                    })
+                    .then(function (data) {
+                        var ok = data && (data.success === true || data.success === 'true');
+                        if (!ok) throw new Error('not success');
+                        if (settled) return;
+                        settled = true;
+                        clearTimeout(timer);
+                        sending = false;                   // 成功: 完了表示のまま何もしない
+                    })
+                    .catch(function () {
+                        if (settled) return;
+                        settled = true;
+                        clearTimeout(timer);
+                        fail();
+                    });
+            });
+
+            if (retryBtn) retryBtn.addEventListener('click', function () {
+                if (form.requestSubmit) form.requestSubmit();
+                else form.dispatchEvent(new Event('submit', { cancelable: true }));
+            });
+        })();
     </script>
 </body>
 </html>
