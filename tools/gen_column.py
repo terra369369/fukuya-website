@@ -15,6 +15,7 @@ FAQPage / Article / BreadcrumbList の JSON-LD は表示と同じデータから
   ("h3s", [(見出しHTML, 本文HTML)...])        … 金線つきの h3 の並び
   ("checks", [テキスト...])                   … ✓ の箇条書き
   ("note", テキスト)                          … 小さな注記(出典表記など)
+一覧・トップページのカードの要約は "card_summary" で個別に指定できる(未指定なら "lead_first")。
 """
 import json, os, re, sys
 
@@ -364,6 +365,8 @@ ARTICLES.append({
     "card_title": "メニュー表を作り直すべき5つのサイン｜注文が増えるメニューの条件",
     "card_title_html": ib("メニュー表を", "作り直すべき", "5つのサイン｜", "注文が増える", "メニューの条件"),
     "lead_first": "メニュー表は、お店に来る前から見られています。",
+    # カードの要約(未指定なら lead_first を使う)。記事本文の結論ボックスには影響しない
+    "card_summary": "カフェに行く前に確かめる情報の1位は「コース・メニュー」（26.5%）。値上げの手直しや暗い写真など、メニュー表を作り直すべき5つのサインと、注文が増えるメニューの条件を解説します。",
     "lead_rest": "調査では、カフェに行く前に確かめた情報の1位は「コース・メニュー」でした。値上げを手書きで直している、写真が暗い、おすすめが分からない——こうしたサインが2つ以上当てはまったら、作り直しを考えるタイミングです。",
     "body": [
         ("h2", "DATA", ib("メニューは「来店前」から", "見られている"), [
@@ -683,7 +686,7 @@ def article_card(a, heading="h2"):
                 <a href="/column/{a["slug"]}" class="block bg-white border border-gray-200 p-6 md:p-8 hover:shadow-lg hover:-translate-y-0.5 transition-all group">
                     <p class="label-tag text-gray-400 mb-3"><time datetime="{a["date"]}">{a["date"].replace("-", ".")}</time></p>
                     <{heading} class="text-base md:text-lg font-bold text-fukuya-dark leading-snug mb-3">{a["card_title_html"]}</{heading}>
-                    <p class="text-sm text-gray-500 font-light leading-relaxed mb-4">{a["lead_first"]}</p>
+                    <p class="text-sm text-gray-500 font-light leading-relaxed mb-4">{a.get("card_summary", a["lead_first"])}</p>
                     <span class="text-xs font-medium tracking-widest text-fukuya-dark group-hover:text-fukuya-accent transition">記事を読む →</span>
                 </a>'''
 
