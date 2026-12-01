@@ -203,13 +203,13 @@ def compare(title, sub, rows, card, badge_label="FUKUYA"):
 def pricing(p):
     return f'''
     <!-- 料金 -->
-    <section id="pricing" class="bg-fukuya-warm">
+    <section id="pricing" class="{p.get("pricing_bg", "bg-fukuya-warm")}">
         <div class="container mx-auto px-6 max-w-5xl">
             <div class="text-center mb-12">
                 <div class="inline-flex items-center gap-3 mb-5"><span class="gold-line"></span><span class="label-tag text-fukuya-mid tracking-[0.2em]">PRICE</span><span class="gold-line"></span></div>
                 <h2 class="text-2xl md:text-3xl font-bold text-fukuya-dark mb-3">{p["pricing_title"]}</h2>
                 <p class="text-sm text-gray-500 font-light max-w-xl mx-auto leading-relaxed">{p["pricing_lead"]}</p>
-            </div>{"".join(p["compares"])}
+            </div>{"".join(p["compares"])}{p.get("pricing_extra", "")}
             <p class="text-center text-[11px] text-gray-400 font-light leading-relaxed max-w-3xl mx-auto">{p.get("pricing_note", "")}{SOURCE_NOTE}</p>
         </div>
     </section>'''
@@ -305,7 +305,8 @@ def build(p):
     p["breadcrumb_ld"] = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "トップ", "item": BASE + "/"},
         {"@type": "ListItem", "position": 2, "name": p["short"], "item": f"{BASE}/{p['file']}"}]}
-    return head(p) + header(p) + hero(p) + pains(p) + features(p) + pricing(p) + steps(p) + faq(p) + cta(p) + footer()
+    return (head(p) + header(p) + hero(p) + pains(p) + features(p) + p.get("after_features", "") + pricing(p)
+            + p.get("before_steps", "") + steps(p) + faq(p) + cta(p) + footer())
 
 PROVIDER = {"@type": "ProfessionalService", "name": "Fukuya Food & SNS Consulting", "url": BASE + "/", "founder": {"@type": "Person", "name": "寺島 久雄"}}
 def service_ld(name, desc, url, offers, area):
@@ -506,6 +507,87 @@ PAGES.append({
 })
 
 # ---------- メニュー作成
+
+# ============================================================ メニュー作成ページの追記ブロック(2026-12-02)
+def ib(*parts):
+    """文節ごとに inline-block で囲み、スマホで語の途中で折り返さないようにする"""
+    return "".join(f'<span class="inline-block">{x}</span>' for x in parts)
+
+MENU_POINTS = [
+    (ib("① 最初に目が行く場所に", "「売りたい一品」を置く"),
+     "お客様はメニューを端から順に読むわけではありません。開いた瞬間に目に入る位置に、看板メニューや利益の出る一品を、写真つきで大きく置きます。写真は全品に載せず、主役に絞るほど主役が引き立ちます。"),
+    (ib("② 価格は「比べやすく、", "選びやすく」見せる"),
+     "価格の桁や表記をそろえ、価格だけが目立つ並べ方を避けます。少し高めの一品をあえて置くことで、その隣の中価格帯が「ちょうどいい」と選ばれやすくなります。"),
+    (ib("③ 言葉で", "「食べたくなる理由」を", "添える"),
+     "産地・調理法・量・おすすめの食べ方など、一行の説明があるだけで注文率は変わります。スタッフが口頭で毎回説明していることを、メニューに代わりに語らせます。"),
+]
+MENU_SCOPE = [
+    ("撮影する料理の品数", "10品前後が目安（お店のメニュー構成に合わせてご相談）"),
+    ("メニュー表のサイズ・ページ数", "A4両面1枚が目安（ご相談に応じます）"),
+    ("デザインの修正", "2回まで"),
+    ("撮影から納品までの期間", "撮影日やメニューの量に合わせてご相談"),
+    ("撮影した写真の利用", "SNS・グルメサイト・店頭POPなど、お店の販促にご自由にお使いいただけます"),
+]
+MENU_FOR_YOU = [
+    "個人店・小規模店で、メニュー表を自作のまま使い続けている",
+    "新規開業・リニューアルに合わせて、メニューを一新したい",
+    "値上げ・価格改定のタイミングで、価格の見せ方を見直したい",
+    "撮った料理写真を、Instagramやグルメサイトにも使い回したい",
+]
+
+def menu_points():
+    cards = "".join(f'''
+                <div class="bg-white border border-gray-200 p-7 md:p-8">
+                    <h3 class="text-base md:text-lg font-bold text-fukuya-dark mb-3 leading-snug">{t}</h3>
+                    <p class="text-sm text-gray-600 font-light leading-relaxed">{d}</p>
+                </div>''' for t, d in MENU_POINTS)
+    rows = "".join(f'''
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-6 py-4">
+                            <dt class="text-sm font-bold text-fukuya-dark">{dt}</dt>
+                            <dd class="sm:col-span-2 text-sm text-gray-600 font-light leading-relaxed">{dd}</dd>
+                        </div>''' for dt, dd in MENU_SCOPE)
+    return f'''
+    <!-- 注文につながるメニュー表の3つのポイント / 料金に含まれる範囲 -->
+    <section class="bg-fukuya-warm">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center gap-3 mb-5"><span class="gold-line"></span><span class="label-tag text-fukuya-mid tracking-[0.2em]">POINT</span><span class="gold-line"></span></div>
+                <h2 class="text-2xl md:text-3xl font-bold text-fukuya-dark mb-3">{ib("注文につながるメニュー表、", "3つのポイント")}</h2>
+                <p class="text-sm text-gray-500 font-light max-w-xl mx-auto leading-relaxed">きれいなだけのメニューと、注文が増えるメニューは違います。飲食の現場で20年、注文される側を見てきた視点で、次の3点を必ず設計します。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">{cards}
+            </div>
+            <div class="mt-12 max-w-3xl mx-auto bg-white border border-gray-200 p-7 md:p-8">
+                <h3 class="text-lg md:text-xl font-bold text-fukuya-dark mb-2 text-center">料金に含まれる範囲</h3>
+                <dl class="divide-y divide-gray-200">{rows}
+                </dl>
+            </div>
+        </div>
+    </section>'''
+
+def menu_market():
+    return f'''
+            <div class="max-w-3xl mx-auto mb-10 bg-gray-50 border border-gray-100 p-7 md:p-8">
+                <h3 class="text-lg md:text-xl font-bold text-fukuya-dark mb-4">{ib("メニュー作成の相場は、", "何で決まる？")}</h3>
+                <p class="text-sm text-gray-600 font-light leading-relaxed">メニュー作成の費用は、大きく「デザイン費」「撮影費」「印刷費」の3つで決まります。制作会社に頼むとデザインだけで<span class="whitespace-nowrap">5万〜15万円</span>、フリーランスやクラウドソーシングでも<span class="whitespace-nowrap">3万〜7.7万円</span>が目安で、料理の撮影は別料金になるのが一般的です。撮影を別のカメラマンに頼むと、さらに数万円かかります。Fukuyaでは撮影とデザインを一人で担当するため、A4両面1枚・撮影10品前後を目安に、撮影込みで<span class="whitespace-nowrap">35,000円（税抜）</span>でお受けしています。印刷費は部数や紙によって変わるため、別途お見積りです。</p>
+            </div>'''
+
+def menu_for_you():
+    items = "".join(f'<li class="flex items-start gap-3">{CHECK}<span class="text-gray-600 font-light">{i}</span></li>' for i in MENU_FOR_YOU)
+    return f'''
+    <!-- こんなお店におすすめ -->
+    <section class="bg-fukuya-warm">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center gap-3 mb-5"><span class="gold-line"></span><span class="label-tag text-fukuya-mid tracking-[0.2em]">FOR YOU</span><span class="gold-line"></span></div>
+                <h2 class="text-2xl md:text-3xl font-bold text-fukuya-dark">こんなお店におすすめです</h2>
+            </div>
+            <div class="max-w-2xl mx-auto bg-white border border-gray-200 p-7 md:p-8">
+                <ul class="space-y-3 text-sm">{items}</ul>
+            </div>
+        </div>
+    </section>'''
+
 PAGES.append({
     "file": "menu.html", "short": "メニュー作成", "label": "MENU DESIGN",
     "title": "飲食店のメニュー表作成・デザイン（撮影込み）¥35,000【東京・都内近郊】| Fukuya Food & SNS Consulting",
@@ -536,7 +618,17 @@ PAGES.append({
     "faq": [("メニュー作成の料金はいくらですか？", "撮影込みで35,000円（税抜）です。店舗での料理・商品撮影とメニューのデザイン制作が含まれ、元・デザイナーが直接担当します。"),
             ("対応エリアを教えてください。", "撮影を伴うため、対応エリアは東京都内・神奈川・埼玉・千葉です（一部地域は要相談）。"),
             ("印刷もお願いできますか？", "まずはご相談ください。印刷方法や部数によって最適な方法が異なりますので、お見積りの際に合わせてご案内します。"),
-            ("SNS運用と一緒に頼むこともできますか？", "はい。撮影した料理写真はInstagramの投稿素材としても活用できますので、SNS運用プランとあわせてのご依頼も歓迎です。")],
+            ("SNS運用と一緒に頼むこともできますか？", "はい。撮影した料理写真はInstagramの投稿素材としても活用できますので、SNS運用プランとあわせてのご依頼も歓迎です。"),
+            ("35,000円で、どのくらいのメニュー表が作れますか？", "A4両面1枚、料理の撮影10品前後が目安です。品数やサイズはお店のメニュー構成に合わせてご相談に応じ、デザインの修正は2回まで料金内で対応します。"),
+            ("依頼から納品まで、どのくらいかかりますか？", "撮影日やメニューの量によって変わるため、ご相談のうえ決めます。撮影日は営業の合間など、お店のご都合に合わせて調整します。"),
+            ("デザインの修正は何回までできますか？", "2回まで料金内で対応します。"),
+            ("撮影した写真は、メニュー表以外にも使えますか？", "はい。Instagramの投稿やグルメサイト、店頭POPなど、お店の販促に自由にお使いいただけます。"),
+            ("今あるメニュー表の、作り直しだけでも頼めますか？", "はい、まずはご相談ください。今のメニュー表とお店の状況を伺ったうえで、最適な進め方をご提案します。")],
+    # 追記ブロック(背景の白・warm 交互を保つため、このページだけ料金セクションを白にする)
+    "after_features": menu_points(),
+    "pricing_bg": "bg-white",
+    "pricing_extra": menu_market(),
+    "before_steps": menu_for_you(),
     "cta_title": "「注文につながるメニュー表」を、一緒につくりましょう。",
     "service_ld": service_ld("飲食店向けメニュー表作成・デザイン（撮影込み）",
                              "飲食店のメニュー表を料理の撮影込みで制作。元・デザイナーが直接担当。",
